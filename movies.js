@@ -89,20 +89,6 @@ const moviesData = [
     editorial_review: "Ridley Scott returns to the Colosseum with massive scale, intense arena battles, and a compelling narrative."
   },
   {
-    slug: "deadpool-and-wolverine",
-    title: "Deadpool & Wolverine",
-    tmdb_id: 533535,
-    release_year: 2024,
-    rating: "R",
-    runtime: "128 min",
-    genres: ["Action", "Comedy", "Sci-Fi"],
-    synopsis: "Deadpool's peaceful existence crashes down when the TVA recruits him for a mission alongside a reluctant Wolverine.",
-    streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
-    ],
-    editorial_review: "A hilarious, action-packed meta-ride delivering explosive chemistry between Ryan Reynolds and Hugh Jackman."
-  },
-  {
     slug: "inside-out-2",
     title: "Inside Out 2",
     tmdb_id: 1022789,
