@@ -1,3 +1,5 @@
+const SITE_DOMAIN = "https://moviesstreamingguide.online";
+
 const moviesData = [
   {
     slug: "oppenheimer",
@@ -235,7 +237,7 @@ const moviesData = [
     editorial_review: "The milestone superhero team-up that changed modern cinema blockbusters forever with perfect chemistry and thrilling action."
   },
   {
-    slug: "interstellar-re-release",
+    slug: "avengers-endgame",
     title: "Avengers: Endgame",
     tmdb_id: 299534,
     release_year: 2019,
@@ -277,7 +279,7 @@ const moviesData = [
     editorial_review: "A witty, stylish modern whodunnit featuring an all-star ensemble cast and clever narrative twists."
   },
   {
-    slug: "deadpool-and-wolverine-latest",
+    slug: "deadpool-and-wolverine",
     title: "Deadpool & Wolverine",
     tmdb_id: 533535,
     release_year: 2024,
@@ -306,20 +308,6 @@ const moviesData = [
     editorial_review: "George Miller returns with a roaring, visually stunning wasteland epic anchored by Anya Taylor-Joy's fierce performance."
   },
   {
-    slug: "inside-out-2",
-    title: "Inside Out 2",
-    tmdb_id: 1022789,
-    release_year: 2024,
-    rating: "PG",
-    runtime: "96 min",
-    genres: ["Animation", "Family", "Comedy", "Adventure"],
-    synopsis: "New emotions like Anxiety and Envy arrive at teenager Riley's mind headquarters to shake things up.",
-    streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
-    ],
-    editorial_review: "A brilliant, deeply relatable animated sequel that expands on Pixar's emotional universe with wit and heart."
-  },
-  {
     slug: "kingdom-of-the-planet-of-the-apes",
     title: "Kingdom of the Planet of the Apes",
     tmdb_id: 653346,
@@ -337,7 +325,7 @@ const moviesData = [
   {
     slug: "twisters",
     title: "Twisters",
-    tmdb_id: 1022789,
+    tmdb_id: 718821,
     release_year: 2024,
     rating: "PG-13",
     runtime: "122 min",
@@ -362,20 +350,6 @@ const moviesData = [
       { platform: "Max", type: "Subscription", url: "https://www.max.com" }
     ],
     editorial_review: "Tim Burton brings back his signature quirky, gothic charm in a delightfully nostalgic and fun sequel."
-  },
-  {
-    slug: "gladiator-ii",
-    title: "Gladiator II",
-    tmdb_id: 558449,
-    release_year: 2024,
-    rating: "R",
-    runtime: "148 min",
-    genres: ["Action", "Adventure", "Drama"],
-    synopsis: "Years after witnessing the death of Maximus, Lucius must enter the Colosseum after Roman conquerors take his home.",
-    streaming_options: [
-      { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" }
-    ],
-    editorial_review: "Ridley Scott returns to the Colosseum with massive scale, intense arena battles, and a compelling narrative."
   },
   {
     slug: "wicked",
@@ -421,12 +395,18 @@ const moviesData = [
     editorial_review: "Robert Eggers crafts a terrifyingly atmospheric, visually breathtaking masterpiece of modern horror cinema."
   },
   {
-    slug: "avatar-fire-and-ash-2026",
+    slug: "avatar-fire-and-ash",
     title: "Avatar: Fire and Ash",
-    release_year: 2026,
-    genres: ["Sci-Fi", "Action", "Adventure"],
+    tmdb_id: 83533,
+    release_year: 2025,
     rating: "PG-13",
-    tmdb_id: 100001, // Apne hisab se TMDB ID adjust kar lein agar zaroorat ho
-    synopsis: "Looking for where to stream Avatar: Fire and Ash online? Dive back into the breathtaking world of Pandora with Jake Sully and Neytiri as they face uncharted biomes and the aggressive Ash People clan. Discover official legal streaming platforms, 4K digital rental options, and theater showtimes for the biggest sci-fi blockbuster of 2026."
+    runtime: "190 min",
+    genres: ["Sci-Fi", "Action", "Adventure"],
+    synopsis: "On moviesstreamingguide.online, discover where to watch Avatar: Fire and Ash as Jake Sully and Neytiri confront new regions of Pandora and the Ash People clan.",
+    streaming_options: [
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "A grand return to Pandora that expands the saga's emotional stakes and visual ambition."
   }
 ];
