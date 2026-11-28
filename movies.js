@@ -408,5 +408,34 @@ const moviesData = [
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "A grand return to Pandora that expands the saga's emotional stakes and visual ambition."
-  }
-];
+  },
+{
+    slug: "avengers-doomsday",
+    title: "Avengers: Doomsday",
+    tmdb_id: 1003596,
+    release_year: 2026,
+    rating: "PG-13",
+    runtime: "165 min",
+    genres: ["Action", "Adventure", "Sci-Fi"],
+    synopsis: "Find where to watch Avengers: Doomsday online on moviesstreamingguide.online as Earth's Mightiest Heroes unite across the multiverse to confront Victor von Doom's catastrophic threat.",
+    streaming_options: [
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com" }
+    ],
+    editorial_review: "A colossal Marvel Cinematic Universe event featuring Robert Downey Jr. as Doctor Doom, delivering blockbuster action and high-stakes multiverse spectacle."
+  },
+  {
+    slug: "spider-man-brand-new-day",
+    title: "Spider-Man: Brand New Day",
+    tmdb_id: 969681,
+    release_year: 2026,
+    rating: "PG-13",
+    runtime: "145 min",
+    genres: ["Action", "Adventure", "Sci-Fi"],
+    synopsis: "Discover where to stream Spider-Man: Brand New Day in HD on moviesstreamingguide.online as Peter Parker navigates life in New York City after the world forgets his secret identity.",
+    streaming_options: [
+      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Tom Holland returns in a thrilling, street-level Spider-Man chapter packed with web-slinging action, heart, and shocking MCU twists."
+  },
