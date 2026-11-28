@@ -438,4 +438,4 @@ const moviesData = [
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Tom Holland returns in a thrilling, street-level Spider-Man chapter packed with web-slinging action, heart, and shocking MCU twists."
-  };
+  ];
