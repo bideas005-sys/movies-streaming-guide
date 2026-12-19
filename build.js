@@ -228,6 +228,11 @@ function movieFaq(m) {
     qa.push([`Is ${m.title} on Netflix?`,
       `Not right now. In the US it isn't included with any big subscription service at the moment, but you can rent or buy it digitally${rent.length ? " on " + rent.join(" or ") : ""}.`]);
   }
+  const free = m.streaming_options.filter(o => o.type === "Free").map(o => o.platform.replace(/ \(library card\)/, ""));
+  if (free.length) {
+    qa.push([`Can I watch ${m.title} for free?`,
+      `Yes, legally. It's free on ${free.join(" or ")}${free.some(f => /Kanopy|Hoopla/.test(f)) ? " if your local library takes part. You just sign in with your library card" : ""}.`]);
+  }
   if (rent.length && subs.length) {
     qa.push([`Can I rent ${m.title} instead?`,
       `Yes, ${rent.join(" and ")} ${rent.length > 1 ? "both rent and sell" : "rents and sells"} it digitally. Renting usually makes sense if you only plan to watch it once.`]);
