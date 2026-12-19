@@ -1,3 +1,7 @@
+// Movie catalog for moviesstreamingguide.online
+// Each entry builds a page at /movies/<slug>.html (see the build notes in README.md).
+// "checked" is the date we last looked at where the movie is streaming.
+
 const SITE_DOMAIN = "https://moviesstreamingguide.online";
 
 const moviesData = [
@@ -8,13 +12,14 @@ const moviesData = [
     release_year: 2023,
     rating: "R",
     runtime: "180 min",
+    director: "Christopher Nolan",
     genres: ["Drama", "History"],
-    synopsis: "During World War II, Lt. Gen. Leslie Groves Jr. appoints physicist J. Robert Oppenheimer to work on the top-secret Manhattan Project.",
+    synopsis: "J. Robert Oppenheimer is put in charge of the scientists building the first atomic bomb at Los Alamos. Years later, a closed-door security hearing picks apart everything he did.",
     streaming_options: [
-      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "Christopher Nolan's masterpiece is a tense, intellectually rigorous historical drama anchored by Cillian Murphy's powerhouse performance."
+    editorial_review: "Three hours that fly by. Cillian Murphy barely raises his voice and still holds the whole thing together, and the Trinity test scene is worth seeing on the biggest screen you have. Turn the volume up."
   },
   {
     slug: "dune-part-two",
@@ -23,13 +28,14 @@ const moviesData = [
     release_year: 2024,
     rating: "PG-13",
     runtime: "166 min",
+    director: "Denis Villeneuve",
     genres: ["Sci-Fi", "Adventure"],
-    synopsis: "Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.",
+    synopsis: "Paul Atreides joins Chani and the Fremen on Arrakis and starts a war against the houses that wiped out his family, while a prophecy about him grows out of his control.",
     streaming_options: [
-      { platform: "Max", type: "Subscription", url: "https://www.max.com" },
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "Denis Villeneuve delivers a breathtaking sci-fi spectacle that surpasses the original in scale, emotion, and world-building."
+    editorial_review: "Better than the first one, and the first one was good. The sandworm ride alone earns the runtime. Watch Part One first or you will be lost in the first twenty minutes."
   },
   {
     slug: "inception",
@@ -38,13 +44,14 @@ const moviesData = [
     release_year: 2010,
     rating: "PG-13",
     runtime: "148 min",
+    director: "Christopher Nolan",
     genres: ["Action", "Sci-Fi", "Thriller"],
-    synopsis: "A thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea.",
+    synopsis: "Dom Cobb steals secrets from people's dreams. For one last job, he has to do the opposite: plant an idea in a businessman's head without him noticing.",
     streaming_options: [
       { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "A mind-bending cinematic puzzle that rewards multiple viewings with its brilliant concept and execution."
+    editorial_review: "Still one of the most fun blockbusters of its era. The hallway fight holds up, and people are still arguing about the spinning top at the end. A good one to rewatch with someone who has never seen it."
   },
   {
     slug: "interstellar",
@@ -53,13 +60,14 @@ const moviesData = [
     release_year: 2014,
     rating: "PG-13",
     runtime: "169 min",
+    director: "Christopher Nolan",
     genres: ["Adventure", "Drama", "Sci-Fi"],
-    synopsis: "When Earth becomes uninhabitable in the future, a farmer and ex-NASA pilot is tasked to pilot a spacecraft to find a new planet.",
+    synopsis: "Crops are failing and Earth is running out of time. Former pilot Cooper leaves his kids behind to fly through a wormhole and look for a planet humans can live on.",
     streaming_options: [
       { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
-      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com" }
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" }
     ],
-    editorial_review: "An emotionally resonant cosmic journey featuring Hans Zimmer's iconic organ score and stunning visuals."
+    editorial_review: "The science gets heavy in places, but the father and daughter story is what people remember. The water planet scene and that organ score from Hans Zimmer stay with you."
   },
   {
     slug: "the-dark-knight",
@@ -68,13 +76,14 @@ const moviesData = [
     release_year: 2008,
     rating: "PG-13",
     runtime: "152 min",
+    director: "Christopher Nolan",
     genres: ["Action", "Crime", "Drama"],
-    synopsis: "When the menace known as the Joker wreaks havoc and chaos on Gotham, Batman faces his greatest psychological test.",
+    synopsis: "Batman, Commissioner Gordon and Harvey Dent are close to breaking Gotham's mob. Then the Joker shows up and starts testing how far each of them will go.",
     streaming_options: [
-      { platform: "Max", type: "Subscription", url: "https://www.max.com" },
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "Widely regarded as one of the greatest superhero films ever made, driven by Heath Ledger’s legendary performance."
+    editorial_review: "Plays more like a crime movie than a superhero movie, which is why it has aged so well. Heath Ledger's Joker is as unsettling now as it was in 2008."
   },
   {
     slug: "gladiator-ii",
@@ -83,12 +92,13 @@ const moviesData = [
     release_year: 2024,
     rating: "R",
     runtime: "148 min",
+    director: "Ridley Scott",
     genres: ["Action", "Adventure", "Drama"],
-    synopsis: "Years after witnessing the death of Maximus, Lucius must enter the Colosseum after Roman conquerors take his home.",
+    synopsis: "Lucius, grandson of Marcus Aurelius, is captured when Rome takes his city and is sold to fight as a gladiator. In the arena he finds his way back toward the empire's throne.",
     streaming_options: [
       { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" }
     ],
-    editorial_review: "Ridley Scott returns to the Colosseum with massive scale, intense arena battles, and a compelling narrative."
+    editorial_review: "Not as good as the original, and it knows it. Still, Denzel Washington is clearly having a great time, and the flooded Colosseum fight is silly in the best way."
   },
   {
     slug: "inside-out-2",
@@ -97,12 +107,13 @@ const moviesData = [
     release_year: 2024,
     rating: "PG",
     runtime: "96 min",
+    director: "Kelsey Mann",
     genres: ["Animation", "Family", "Comedy", "Adventure"],
-    synopsis: "New emotions like Anxiety and Envy arrive at teenager Riley's mind headquarters to shake things up.",
+    synopsis: "Riley is 13 now, and a hockey camp weekend brings new emotions into her head. Anxiety takes over the controls, and Joy and the others get pushed out.",
     streaming_options: [
       { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
     ],
-    editorial_review: "A brilliant, deeply relatable animated sequel that expands on Pixar's emotional universe with wit and heart."
+    editorial_review: "Parents tend to get more out of this one than kids do. The way it shows anxiety is spot on, and it manages to be funny the whole way through. Easy family movie night pick."
   },
   {
     slug: "john-wick-chapter-4",
@@ -111,13 +122,14 @@ const moviesData = [
     release_year: 2023,
     rating: "R",
     runtime: "169 min",
+    director: "Chad Stahelski",
     genres: ["Action", "Crime", "Thriller"],
-    synopsis: "John Wick uncovers a path to defeating The High Table while facing off against global enemies.",
+    synopsis: "With a huge bounty on his head, John Wick goes from Osaka to Berlin to Paris looking for a way to finally get free of the High Table.",
     streaming_options: [
       { platform: "Starz", type: "Subscription", url: "https://www.starz.com" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "A stunning visual spectacle featuring some of the best choreographed action sequences in modern cinema."
+    editorial_review: "Long, but the action never gets lazy. The top-down shot in the Paris apartment and the stairs at Sacré-Cœur are some of the best fight scenes in years."
   },
   {
     slug: "the-batman",
@@ -126,12 +138,13 @@ const moviesData = [
     release_year: 2022,
     rating: "PG-13",
     runtime: "176 min",
+    director: "Matt Reeves",
     genres: ["Action", "Crime", "Drama"],
-    synopsis: "When a sadistic serial killer targets political figures, Batman investigates Gotham's hidden corruption.",
+    synopsis: "In his second year as Batman, Bruce Wayne follows a killer called the Riddler, who is going after Gotham's elite and leaving clues that point back at the Wayne family.",
     streaming_options: [
-      { platform: "Max", type: "Subscription", url: "https://www.max.com" }
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" }
     ],
-    editorial_review: "A gritty, noir-infused detective story bringing Gotham's underworld to life with phenomenal atmosphere."
+    editorial_review: "A detective story first and an action movie second. It is dark, rainy and slow on purpose. If you liked Se7en or Zodiac, this is the Batman for you."
   },
   {
     slug: "avatar-the-way-of-water",
@@ -140,13 +153,13 @@ const moviesData = [
     release_year: 2022,
     rating: "PG-13",
     runtime: "192 min",
+    director: "James Cameron",
     genres: ["Sci-Fi", "Adventure", "Action"],
-    synopsis: "Jake Sully lives with his newfound family formed on the extrasolar moon Pandora. Once a familiar threat returns, Jake must work with Neytiri.",
+    synopsis: "Jake Sully and Neytiri now have a family. When an old enemy comes back for them, they leave the forest and hide with an ocean clan on Pandora's reefs.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
-      { platform: "Max", type: "Subscription", url: "https://www.max.com" }
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
     ],
-    editorial_review: "James Cameron pushes visual effects boundaries to absolute perfection in this breathtaking underwater sci-fi epic."
+    editorial_review: "The story is simple, but the underwater scenes look unreal even on a TV. Give yourself an evening for it, it runs over three hours."
   },
   {
     slug: "spider-man-across-the-spider-verse",
@@ -155,13 +168,14 @@ const moviesData = [
     release_year: 2023,
     rating: "PG",
     runtime: "140 min",
+    director: "Joaquim Dos Santos, Kemp Powers, Justin K. Thompson",
     genres: ["Animation", "Action", "Adventure", "Sci-Fi"],
-    synopsis: "Miles Morales catapults across the Multiverse, where he encounters a team of Spider-People charged with protecting its very existence.",
+    synopsis: "Miles Morales follows Gwen Stacy into the multiverse and meets a whole society of Spider-People. They have rules about what has to happen to him, and Miles does not agree.",
     streaming_options: [
       { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "A visual masterpiece that redefines animation with stunning artistic style, emotional depth, and relentless action."
+    editorial_review: "Every world has its own art style and somehow it all works. Heads up: it ends on a cliffhanger, so do not expect a finished story."
   },
   {
     slug: "top-gun-maverick",
@@ -170,13 +184,14 @@ const moviesData = [
     release_year: 2022,
     rating: "PG-13",
     runtime: "130 min",
+    director: "Joseph Kosinski",
     genres: ["Action", "Drama"],
-    synopsis: "After thirty years, Maverick is still pushing the envelope as a top naval aviator, confronting ghosts of his past.",
+    synopsis: "Thirty years after the first film, Pete Mitchell is called back to train young Top Gun pilots for a near-impossible mission, including the son of his late friend Goose.",
     streaming_options: [
       { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
-      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com" }
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" }
     ],
-    editorial_review: "A rare sequel that surpasses the original, delivering heart-pounding aerial stunts and a genuinely moving story."
+    editorial_review: "A crowd pleaser in the old-school sense. The flying is real and you can feel it. You do not need to have seen the 1986 movie, but it helps with a couple of scenes."
   },
   {
     slug: "barbie",
@@ -185,13 +200,14 @@ const moviesData = [
     release_year: 2023,
     rating: "PG-13",
     runtime: "114 min",
+    director: "Greta Gerwig",
     genres: ["Comedy", "Adventure", "Fantasy"],
-    synopsis: "Barbie and Ken are having the time of their lives in the colorful and seemingly perfect world of Barbie Land. However, they get a chance to go to the real world.",
+    synopsis: "Life in Barbieland is perfect until Barbie starts thinking about death. She and Ken head to the real world to find out what is wrong, and it does not go to plan.",
     streaming_options: [
-      { platform: "Max", type: "Subscription", url: "https://www.max.com" },
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "Greta Gerwig delivers a dazzling, witty, and surprisingly profound cultural phenomenon packed with sharp social commentary."
+    editorial_review: "Funnier than it had any right to be. Ryan Gosling steals most of his scenes, and \"I'm Just Ken\" will be stuck in your head for a week."
   },
   {
     slug: "everything-everywhere-all-at-once",
@@ -200,13 +216,14 @@ const moviesData = [
     release_year: 2022,
     rating: "R",
     runtime: "139 min",
+    director: "Daniel Kwan, Daniel Scheinert",
     genres: ["Action", "Sci-Fi", "Adventure", "Comedy"],
-    synopsis: "A middle-aged Chinese immigrant is swept up into an insane adventure in which she alone can save existence by exploring other universes.",
+    synopsis: "Evelyn runs a laundromat, is behind on her taxes and her marriage is falling apart. Then she learns she can jump into other versions of her life, and only she can stop a threat to all of them.",
     streaming_options: [
-      { platform: "Showtime", type: "Subscription", url: "https://www.sho.com" },
+      { platform: "Paramount+ with Showtime", type: "Subscription", url: "https://www.paramountplus.com" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "An wildly imaginative, hilarious, and deeply emotional multiverse adventure that deservedly swept the Oscars."
+    editorial_review: "Weird, loud and messy, and then it hits you with a quiet scene about family that you will not see coming. Go in knowing as little as possible."
   },
   {
     slug: "avatar",
@@ -215,12 +232,13 @@ const moviesData = [
     release_year: 2009,
     rating: "PG-13",
     runtime: "162 min",
+    director: "James Cameron",
     genres: ["Action", "Adventure", "Sci-Fi", "Fantasy"],
-    synopsis: "A paraplegic marine dispatched to the moon Pandora on a unique mission becomes torn between following his orders and protecting the world he feels is his home.",
+    synopsis: "Paralyzed ex-Marine Jake Sully is sent to the moon Pandora in a Na'vi body to win over the locals. He ends up switching sides when the mining company moves in.",
     streaming_options: [
       { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
     ],
-    editorial_review: "The groundbreaking sci-fi epic that revolutionized 3D technology and immersed audiences in the vibrant world of Pandora."
+    editorial_review: "The plot is familiar, but there is a reason it was the biggest movie in the world for years. Worth a rewatch before the sequels."
   },
   {
     slug: "the-avengers",
@@ -229,12 +247,13 @@ const moviesData = [
     release_year: 2012,
     rating: "PG-13",
     runtime: "143 min",
+    director: "Joss Whedon",
     genres: ["Action", "Sci-Fi", "Adventure"],
-    synopsis: "Earth's mightiest heroes must come together and learn to fight as a team if they are going to stop the mischievous Loki and his alien army from enslaving humanity.",
+    synopsis: "Loki steals the Tesseract and brings an alien army toward Earth. Nick Fury puts Iron Man, Captain America, Thor, Hulk, Black Widow and Hawkeye on one team, and they do not get along.",
     streaming_options: [
       { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
     ],
-    editorial_review: "The milestone superhero team-up that changed modern cinema blockbusters forever with perfect chemistry and thrilling action."
+    editorial_review: "The one that made team-up movies a thing. The jokes still land and the Battle of New York is a blast. Good starting point if you are new to Marvel."
   },
   {
     slug: "avengers-endgame",
@@ -243,12 +262,13 @@ const moviesData = [
     release_year: 2019,
     rating: "PG-13",
     runtime: "181 min",
+    director: "Anthony Russo, Joe Russo",
     genres: ["Action", "Adventure", "Sci-Fi"],
-    synopsis: "After the devastating events of Infinity War, the universe is in ruins. With the help of remaining allies, the Avengers assemble once more.",
+    synopsis: "Five years after Thanos wiped out half of all life, the Avengers who are left get one last chance to undo it, and it means going back in time.",
     streaming_options: [
       { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
     ],
-    editorial_review: "An epic, emotionally satisfying conclusion to a decade-long cinematic journey that delivered unforgettable moments."
+    editorial_review: "A victory lap for ten years of Marvel movies. It works best if you have seen Infinity War and a few of the others. The final battle is pure fan service and that is fine."
   },
   {
     slug: "parasite",
@@ -257,12 +277,13 @@ const moviesData = [
     release_year: 2019,
     rating: "R",
     runtime: "132 min",
+    director: "Bong Joon Ho",
     genres: ["Comedy", "Thriller", "Drama"],
-    synopsis: "Greed and class discrimination threaten the newly formed symbiotic relationship between the wealthy Park family and the destitute Kim clan.",
+    synopsis: "The broke Kim family talks its way, one by one, into jobs with the rich Park family. The plan works well, until something in the Parks' house changes everything.",
     streaming_options: [
       { platform: "Hulu", type: "Subscription", url: "https://www.hulu.com" }
     ],
-    editorial_review: "Bong Joon Ho's razor-sharp social thriller is a masterclass in tension, dark humor, and unpredictable storytelling."
+    editorial_review: "Starts as a dark comedy and turns into something much tenser. Do not read anything about it before watching. Subtitles are worth it, we promise."
   },
   {
     slug: "knives-out",
@@ -271,12 +292,13 @@ const moviesData = [
     release_year: 2019,
     rating: "PG-13",
     runtime: "130 min",
+    director: "Rian Johnson",
     genres: ["Comedy", "Crime", "Mystery", "Thriller"],
-    synopsis: "A detective investigates the death of a patriarch of an eccentric, combative family, where everyone is a suspect.",
+    synopsis: "Crime novelist Harlan Thrombey is found dead the morning after his 85th birthday. Detective Benoit Blanc moves in on his family, and everyone has a reason to lie.",
     streaming_options: [
-      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com" }
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" }
     ],
-    editorial_review: "A witty, stylish modern whodunnit featuring an all-star ensemble cast and clever narrative twists."
+    editorial_review: "A proper whodunit with a great cast who all seem to be having fun. Daniel Craig's accent alone is worth it. Then watch Glass Onion on Netflix."
   },
   {
     slug: "deadpool-and-wolverine",
@@ -285,12 +307,13 @@ const moviesData = [
     release_year: 2024,
     rating: "R",
     runtime: "128 min",
+    director: "Shawn Levy",
     genres: ["Action", "Comedy", "Sci-Fi"],
-    synopsis: "Deadpool's peaceful existence crashes down when the TVA recruits him for a mission alongside a reluctant Wolverine.",
+    synopsis: "The TVA pulls Wade Wilson out of retirement with news that his world is ending. To save it, he teams up with a very reluctant Wolverine from another timeline.",
     streaming_options: [
       { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
     ],
-    editorial_review: "A hilarious, action-packed meta-ride delivering explosive chemistry between Ryan Reynolds and Hugh Jackman."
+    editorial_review: "Lots of cameos and in-jokes, so it plays better if you know your Marvel and Fox history. Not for kids, despite being on Disney+."
   },
   {
     slug: "furiosa-a-mad-max-saga",
@@ -299,13 +322,14 @@ const moviesData = [
     release_year: 2024,
     rating: "R",
     runtime: "148 min",
+    director: "George Miller",
     genres: ["Action", "Sci-Fi", "Adventure"],
-    synopsis: "As the world fell, young Furiosa is snatched from the Green Place of Many Mothers and falls into the hands of a great Biker Horde.",
+    synopsis: "Taken from her home as a child, Furiosa grows up between two warlords, Dementus and Immortan Joe, and spends years planning her way back.",
     streaming_options: [
-      { platform: "Max", type: "Subscription", url: "https://www.max.com" },
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "George Miller returns with a roaring, visually stunning wasteland epic anchored by Anya Taylor-Joy's fierce performance."
+    editorial_review: "Slower and more of an epic than Fury Road, but the war rig sequence in the middle is incredible. Chris Hemsworth makes a great, annoying villain."
   },
   {
     slug: "kingdom-of-the-planet-of-the-apes",
@@ -314,13 +338,14 @@ const moviesData = [
     release_year: 2024,
     rating: "PG-13",
     runtime: "145 min",
+    director: "Wes Ball",
     genres: ["Sci-Fi", "Action", "Adventure"],
-    synopsis: "Several generations after Caesar's reign, apes are the dominant species living harmoniously while humans have regressed.",
+    synopsis: "Generations after Caesar, a young ape named Noa loses his clan to a ruler who has twisted Caesar's words. He sets out with a human girl who knows more than she says.",
     streaming_options: [
       { platform: "Hulu", type: "Subscription", url: "https://www.hulu.com" },
       { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
     ],
-    editorial_review: "A visually gorgeous and thought-provoking expansion of the franchise that successfully kicks off a new chapter."
+    editorial_review: "A solid adventure that you can watch without seeing the earlier trilogy. The effects on the apes are so good you stop noticing them."
   },
   {
     slug: "twisters",
@@ -329,13 +354,14 @@ const moviesData = [
     release_year: 2024,
     rating: "PG-13",
     runtime: "122 min",
+    director: "Lee Isaac Chung",
     genres: ["Action", "Adventure", "Thriller"],
-    synopsis: "As storm season intensifies, path-crossing storm chasers and a reckless social-media superstar test their limits.",
+    synopsis: "Former storm chaser Kate goes back to Oklahoma to test a new system and ends up working with Tyler, a YouTube tornado wrangler she cannot stand.",
     streaming_options: [
       { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "A thrilling, high-octane disaster blockbuster featuring great chemistry between Glen Powell and Daisy Edgar-Jones."
+    editorial_review: "Exactly what you want from a summer disaster movie. Glen Powell is charming, the storms sound huge, and nobody is pretending this is high art."
   },
   {
     slug: "beetlejuice-beetlejuice",
@@ -344,12 +370,13 @@ const moviesData = [
     release_year: 2024,
     rating: "PG-13",
     runtime: "105 min",
+    director: "Tim Burton",
     genres: ["Fantasy", "Comedy", "Horror"],
-    synopsis: "After an unexpected family tragedy, three generations of the Deetz family return home to Winter River.",
+    synopsis: "After a family death, three generations of Deetz women go back to Winter River. When Lydia's daughter opens a door to the afterlife, the only one who can help is the ghost Lydia hoped to never see again.",
     streaming_options: [
-      { platform: "Max", type: "Subscription", url: "https://www.max.com" }
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" }
     ],
-    editorial_review: "Tim Burton brings back his signature quirky, gothic charm in a delightfully nostalgic and fun sequel."
+    editorial_review: "Feels like a Tim Burton movie from the 90s, in a good way. Michael Keaton slips back into the role like he never left. A good pick for October."
   },
   {
     slug: "wicked",
@@ -358,13 +385,14 @@ const moviesData = [
     release_year: 2024,
     rating: "PG",
     runtime: "160 min",
+    director: "Jon M. Chu",
     genres: ["Fantasy", "Drama", "Romance", "Music"],
-    synopsis: "The untold story of the witches of Oz: Elphaba, a misunderstood young woman, and Glinda, a popular young woman.",
+    synopsis: "Long before Dorothy, green-skinned Elphaba and popular Glinda become unlikely roommates at Shiz University. Their friendship gets tested once they meet the Wizard.",
     streaming_options: [
       { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "A visually mesmerizing, theatrical cinematic adaptation featuring powerhouse vocal performances and stunning production design."
+    editorial_review: "Cynthia Erivo and Ariana Grande are both great, and \"Defying Gravity\" is a goosebumps moment. It covers only the first act of the stage show, and Wicked: For Good finishes the story."
   },
   {
     slug: "moana-2",
@@ -373,12 +401,13 @@ const moviesData = [
     release_year: 2024,
     rating: "PG",
     runtime: "100 min",
+    director: "David G. Derrick Jr., Jason Hand, Dana Ledoux Miller",
     genres: ["Animation", "Adventure", "Family", "Fantasy"],
-    synopsis: "Moana journeys to the far seas of Oceania after receiving an unexpected call from her wayfinding ancestors.",
+    synopsis: "Three years after her first trip, Moana gets a call from her ancestors. She puts together a new crew and sails toward a lost island cursed by an angry god.",
     streaming_options: [
       { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
     ],
-    editorial_review: "A vibrant, musical voyage filled with gorgeous oceanic visuals and an inspiring returning heroine."
+    editorial_review: "Kids will love it. Adults may find the songs less catchy than the first film's, but the ocean looks gorgeous and Maui is still fun."
   },
   {
     slug: "nosferatu",
@@ -387,12 +416,13 @@ const moviesData = [
     release_year: 2024,
     rating: "R",
     runtime: "132 min",
+    director: "Robert Eggers",
     genres: ["Horror", "Fantasy", "Drama"],
-    synopsis: "A gothic tale of obsession between a haunted young woman in 19th-century Germany and the ancient vampire who stalks her.",
+    synopsis: "In 1830s Germany, young Ellen Hutter is haunted by an ancient vampire, Count Orlok. When her husband travels to his castle on business, the count follows him home.",
     streaming_options: [
-      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com" }
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" }
     ],
-    editorial_review: "Robert Eggers crafts a terrifyingly atmospheric, visually breathtaking masterpiece of modern horror cinema."
+    editorial_review: "Gothic horror done properly, cold, dark and genuinely creepy. Lily-Rose Depp throws herself into it. Watch with the lights off, not with the kids."
   },
   {
     slug: "avatar-fire-and-ash",
@@ -401,28 +431,29 @@ const moviesData = [
     release_year: 2025,
     rating: "PG-13",
     runtime: "190 min",
+    director: "James Cameron",
     genres: ["Sci-Fi", "Action", "Adventure"],
-    synopsis: "On moviesstreamingguide.online, discover where to watch Avatar: Fire and Ash as Jake Sully and Neytiri confront new regions of Pandora and the Ash People clan.",
+    synopsis: "Still grieving, the Sully family runs into the Ash People, a fire-worshipping Na'vi clan led by Varang, who has no interest in peace with anyone.",
     streaming_options: [
       { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "A grand return to Pandora that expands the saga's emotional stakes and visual ambition."
+    editorial_review: "More of what you liked in The Way of Water, plus a properly scary new villain. Watch the second film first, this one picks up right after it."
   },
-{
+  {
     slug: "avengers-doomsday",
     title: "Avengers: Doomsday",
     tmdb_id: 1003596,
     release_year: 2026,
     rating: "PG-13",
     runtime: "165 min",
+    director: "Anthony Russo, Joe Russo",
     genres: ["Action", "Adventure", "Sci-Fi"],
-    synopsis: "Find where to watch Avengers: Doomsday online on moviesstreamingguide.online as Earth's Mightiest Heroes unite across the multiverse to confront Victor von Doom's catastrophic threat.",
+    synopsis: "Victor von Doom is coming for the multiverse, and the Avengers, the X-Men, the Fantastic Four and others have to work together to stop him.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
-      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com" }
+      { platform: "In theaters", type: "Now playing", url: "https://www.fandango.com" }
     ],
-    editorial_review: "A colossal Marvel Cinematic Universe event featuring Robert Downey Jr. as Doctor Doom, delivering blockbuster action and high-stakes multiverse spectacle."
+    editorial_review: "Out in theaters now. Disney movies usually land on Disney+ a few months after release, and we will update this page once a date is announced."
   },
   {
     slug: "spider-man-brand-new-day",
@@ -431,12 +462,16 @@ const moviesData = [
     release_year: 2026,
     rating: "PG-13",
     runtime: "145 min",
+    director: "Destin Daniel Cretton",
     genres: ["Action", "Adventure", "Sci-Fi"],
-    synopsis: "Discover where to stream Spider-Man: Brand New Day in HD on moviesstreamingguide.online as Peter Parker navigates life in New York City after the world forgets his secret identity.",
+    synopsis: "Nobody remembers who Peter Parker is anymore. He is living alone in New York, working as Spider-Man full time, and trying to build a life from scratch.",
     streaming_options: [
       { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "Tom Holland returns in a thrilling, street-level Spider-Man chapter packed with web-slinging action, heart, and shocking MCU twists."
-  },
-  ];
+    editorial_review: "A smaller, street-level Spider-Man story, and that is a nice change after the multiverse movies. Tom Holland is still the best part."
+  }
+];
+
+// Lets build scripts (Node) read this file too. Browsers ignore it.
+if (typeof module !== "undefined") { module.exports = { moviesData, SITE_DOMAIN }; }
