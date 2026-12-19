@@ -249,7 +249,13 @@ function relatedMovies(m, n = 4) {
 
 function moviePage(m) {
   const urlPath = `/movies/${m.slug}.html`;
-  const title = `Where to Watch ${m.title} (${m.release_year}) Online in the US | StreamScope`;
+  // Keep titles under ~60 characters so Google doesn't cut them off.
+  const title = [
+    `Where to Watch ${m.title} (${m.release_year}) Online | StreamScope`,
+    `Where to Watch ${m.title} (${m.release_year}) | StreamScope`,
+    `Where to Watch ${m.title} (${m.release_year})`,
+    `${m.title} (${m.release_year}): Where to Watch`
+  ].find(t => t.length <= 60) || `${m.title}: Where to Watch`;
   const theaters = m.streaming_options.some(o => /theater/i.test(o.platform));
   const description = trimTo(
     theaters
