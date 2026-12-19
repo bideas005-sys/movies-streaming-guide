@@ -470,6 +470,289 @@ const moviesData = [
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "A smaller, street-level Spider-Man story, and that is a nice change after the multiverse movies. Tom Holland is still the best part."
+  },
+  {
+    slug: "the-godfather",
+    title: "The Godfather",
+    tmdb_id: 238,
+    release_year: 1972,
+    rating: "R",
+    runtime: "175 min",
+    director: "Francis Ford Coppola",
+    genres: ["Crime", "Drama"],
+    synopsis: "Vito Corleone runs one of New York's most powerful crime families. When an attempt on his life goes wrong, his youngest son Michael, the one who wanted nothing to do with the business, is pulled in.",
+    streaming_options: [
+      { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "It earns every bit of its reputation. Watch how Al Pacino changes from the first scene to the last. Slow by today's standards, so pick a night when you can give it your full attention."
+  },
+  {
+    slug: "the-shawshank-redemption",
+    title: "The Shawshank Redemption",
+    tmdb_id: 278,
+    release_year: 1994,
+    rating: "R",
+    runtime: "142 min",
+    director: "Frank Darabont",
+    genres: ["Drama", "Crime"],
+    synopsis: "Banker Andy Dufresne gets two life sentences for a murder he says he didn't commit. Inside Shawshank prison he becomes friends with Red, the man who can get you anything.",
+    streaming_options: [
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Flopped in theaters and then became the movie everyone's dad recommends, for good reason. Morgan Freeman's narration does a lot of the work, and the ending still gets people."
+  },
+  {
+    slug: "forrest-gump",
+    title: "Forrest Gump",
+    tmdb_id: 13,
+    release_year: 1994,
+    rating: "PG-13",
+    runtime: "142 min",
+    director: "Robert Zemeckis",
+    genres: ["Comedy", "Drama", "Romance"],
+    synopsis: "Sitting at a bus stop, Forrest tells strangers his life story: football star, war hero, shrimp boat captain, and the whole time in love with his childhood friend Jenny.",
+    streaming_options: [
+      { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Sweet, funny and a little sad. Tom Hanks makes a character that could have been a joke into someone you root for. Good one to watch with your parents."
+  },
+  {
+    slug: "the-matrix",
+    title: "The Matrix",
+    tmdb_id: 603,
+    release_year: 1999,
+    rating: "R",
+    runtime: "136 min",
+    director: "Lana Wachowski, Lilly Wachowski",
+    genres: ["Action", "Sci-Fi"],
+    synopsis: "Office worker and part-time hacker Neo is contacted by Morpheus, who tells him the world he lives in isn't real. Taking the red pill shows him what is.",
+    streaming_options: [
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Changed how action movies looked for the next decade. The lobby shootout and bullet time still feel cool. The sequels are optional, this one stands on its own."
+  },
+  {
+    slug: "titanic",
+    title: "Titanic",
+    tmdb_id: 597,
+    release_year: 1997,
+    rating: "PG-13",
+    runtime: "194 min",
+    director: "James Cameron",
+    genres: ["Drama", "Romance"],
+    synopsis: "On the Titanic's first voyage, rich and unhappy Rose meets Jack, a broke artist who won the ticket in a card game. They fall for each other days before the ship hits an iceberg.",
+    streaming_options: [
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "You know how it ends and it still works. The second half, when the ship goes down, is some of the best disaster filmmaking ever. Long, so maybe split it over two nights."
+  },
+  {
+    slug: "jurassic-park",
+    title: "Jurassic Park",
+    tmdb_id: 329,
+    release_year: 1993,
+    rating: "PG-13",
+    runtime: "127 min",
+    director: "Steven Spielberg",
+    genres: ["Adventure", "Sci-Fi"],
+    synopsis: "A billionaire has brought dinosaurs back to life for a new theme park. He invites a few scientists for a preview weekend, and then the power goes out.",
+    streaming_options: [
+      { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Over 30 years old and the T. rex still looks better than most CGI today. The kitchen scene with the raptors is a perfect bit of suspense. Better than every sequel."
+  },
+  {
+    slug: "avengers-infinity-war",
+    title: "Avengers: Infinity War",
+    tmdb_id: 299536,
+    release_year: 2018,
+    rating: "PG-13",
+    runtime: "149 min",
+    director: "Anthony Russo, Joe Russo",
+    genres: ["Action", "Adventure", "Sci-Fi"],
+    synopsis: "Thanos is collecting the six Infinity Stones so he can wipe out half of all life with a snap. The Avengers and the Guardians of the Galaxy try to stop him.",
+    streaming_options: [
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+    ],
+    editorial_review: "Thanos is the main character here, and that's why it works. The ending was a genuine shock in theaters. Watch it right before Endgame."
+  },
+  {
+    slug: "black-panther",
+    title: "Black Panther",
+    tmdb_id: 284054,
+    release_year: 2018,
+    rating: "PG-13",
+    runtime: "134 min",
+    director: "Ryan Coogler",
+    genres: ["Action", "Adventure", "Sci-Fi"],
+    synopsis: "After his father's death, T'Challa comes home to the hidden African nation of Wakanda to take the throne. Then Killmonger shows up with his own claim to it.",
+    streaming_options: [
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+    ],
+    editorial_review: "One of the few Marvel movies where the villain has a point. Chadwick Boseman is calm and regal, and Wakanda looks like nowhere else in the MCU."
+  },
+  {
+    slug: "the-lion-king",
+    title: "The Lion King",
+    tmdb_id: 8587,
+    release_year: 1994,
+    rating: "G",
+    runtime: "89 min",
+    director: "Roger Allers, Rob Minkoff",
+    genres: ["Animation", "Family", "Drama"],
+    synopsis: "Young lion Simba is meant to be king after his father Mufasa. When his uncle Scar takes the throne, Simba runs away and has to decide whether to go back.",
+    streaming_options: [
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+    ],
+    editorial_review: "The animated original, not the 2019 remake. The opening song is still an all-timer, and the stampede scene will hit harder than you remember. Keep tissues nearby."
+  },
+  {
+    slug: "spider-man-no-way-home",
+    title: "Spider-Man: No Way Home",
+    tmdb_id: 634649,
+    release_year: 2021,
+    rating: "PG-13",
+    runtime: "148 min",
+    director: "Jon Watts",
+    genres: ["Action", "Adventure", "Sci-Fi"],
+    synopsis: "Everyone now knows Peter Parker is Spider-Man. He asks Doctor Strange to make the world forget, the spell goes wrong, and villains from other universes start showing up.",
+    streaming_options: [
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "A huge crowd pleaser, especially if you grew up with the older Spider-Man movies. Watch it before Brand New Day, since that one picks up right after."
+  },
+  {
+    slug: "joker",
+    title: "Joker",
+    tmdb_id: 475557,
+    release_year: 2019,
+    rating: "R",
+    runtime: "122 min",
+    director: "Todd Phillips",
+    genres: ["Crime", "Thriller", "Drama"],
+    synopsis: "Arthur Fleck is a struggling party clown and wannabe comedian in a run-down Gotham City. As one thing after another goes wrong in his life, he starts to fall apart.",
+    streaming_options: [
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Not a superhero movie at all. It's a grim character study, and Joaquin Phoenix won the Oscar for it. Heavy and uncomfortable, which is the point."
+  },
+  {
+    slug: "mad-max-fury-road",
+    title: "Mad Max: Fury Road",
+    tmdb_id: 76341,
+    release_year: 2015,
+    rating: "R",
+    runtime: "120 min",
+    director: "George Miller",
+    genres: ["Action", "Adventure", "Sci-Fi"],
+    synopsis: "In a desert wasteland, Imperator Furiosa escapes a warlord with five of his wives. Max, a drifter who was just trying to survive, ends up driving alongside her.",
+    streaming_options: [
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Basically one two-hour car chase, and it never gets boring. Most of the stunts are real. Watch it before Furiosa, the prequel."
+  },
+  {
+    slug: "dune",
+    title: "Dune",
+    tmdb_id: 438631,
+    release_year: 2021,
+    rating: "PG-13",
+    runtime: "155 min",
+    director: "Denis Villeneuve",
+    genres: ["Sci-Fi", "Adventure"],
+    synopsis: "House Atreides is given control of Arrakis, the desert planet that produces the most valuable substance in the universe. It's a trap, and young Paul Atreides is caught in the middle.",
+    streaming_options: [
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "A lot of setup, and it ends mid-story, but it looks and sounds huge. You need this one to follow Part Two."
+  },
+  {
+    slug: "back-to-the-future",
+    title: "Back to the Future",
+    tmdb_id: 105,
+    release_year: 1985,
+    rating: "PG",
+    runtime: "116 min",
+    director: "Robert Zemeckis",
+    genres: ["Adventure", "Comedy", "Sci-Fi"],
+    synopsis: "Teenager Marty McFly is accidentally sent back to 1955 in a time machine built from a DeLorean. He gets in the way of his parents meeting and has to fix it before he disappears.",
+    streaming_options: [
+      { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "As close to a perfect fun movie as it gets. Every setup pays off, and it works for all ages. If you have kids who haven't seen it, fix that this weekend."
+  },
+  {
+    slug: "toy-story",
+    title: "Toy Story",
+    tmdb_id: 862,
+    release_year: 1995,
+    rating: "G",
+    runtime: "81 min",
+    director: "John Lasseter",
+    genres: ["Animation", "Family", "Comedy"],
+    synopsis: "Woody the cowboy is Andy's favorite toy, until Buzz Lightyear arrives for his birthday. The two rivals get lost outside the house and have to work together to get home.",
+    streaming_options: [
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+    ],
+    editorial_review: "The first fully computer-animated feature, and the story is why it lasted. Short, funny and sweet. All four movies are worth watching in order."
+  },
+  {
+    slug: "star-wars",
+    title: "Star Wars: A New Hope",
+    tmdb_id: 11,
+    release_year: 1977,
+    rating: "PG",
+    runtime: "121 min",
+    director: "George Lucas",
+    genres: ["Adventure", "Action", "Sci-Fi"],
+    synopsis: "Farm boy Luke Skywalker finds a message from Princess Leia hidden in a droid. With an old Jedi, a smuggler and a Wookiee, he sets out to rescue her from the Empire.",
+    streaming_options: [
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+    ],
+    editorial_review: "Where it all started. Simple good-versus-evil story told really well, and it's still the best place to start the saga."
+  },
+  {
+    slug: "harry-potter-and-the-sorcerers-stone",
+    title: "Harry Potter and the Sorcerer's Stone",
+    tmdb_id: 671,
+    release_year: 2001,
+    rating: "PG",
+    runtime: "152 min",
+    director: "Chris Columbus",
+    genres: ["Fantasy", "Adventure", "Family"],
+    synopsis: "On his 11th birthday, Harry finds out he's a wizard and gets a place at Hogwarts. He makes his first real friends and learns the truth about how his parents died.",
+    streaming_options: [
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Cozy and full of wonder, more of a kids' movie than the later ones. Perfect for a holiday rewatch. The series moves between HBO Max and Peacock, so check both before renting."
+  },
+  {
+    slug: "pulp-fiction",
+    title: "Pulp Fiction",
+    tmdb_id: 680,
+    release_year: 1994,
+    rating: "R",
+    runtime: "154 min",
+    director: "Quentin Tarantino",
+    genres: ["Crime", "Thriller"],
+    synopsis: "Two hitmen, a boxer who won't throw a fight, a gangster's wife and a pair of diner robbers. Their stories in Los Angeles cross over, told out of order.",
+    streaming_options: [
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "The dialogue is the star, people still quote it. Violent and very funny. Not one to put on with the family."
   }
 ];
 
