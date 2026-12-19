@@ -16,6 +16,7 @@ const moviesData = [
     genres: ["Drama", "History"],
     synopsis: "J. Robert Oppenheimer is put in charge of the scientists building the first atomic bomb at Los Alamos. Years later, a closed-door security hearing picks apart everything he did.",
     streaming_options: [
+      { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
       { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
@@ -33,6 +34,7 @@ const moviesData = [
     synopsis: "Paul Atreides joins Chani and the Fremen on Arrakis and starts a war against the houses that wiped out his family, while a prophecy about him grows out of his control.",
     streaming_options: [
       { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Better than the first one, and the first one was good. The sandworm ride alone earns the runtime. Watch Part One first or you will be lost in the first twenty minutes."
@@ -48,7 +50,7 @@ const moviesData = [
     genres: ["Action", "Sci-Fi", "Thriller"],
     synopsis: "Dom Cobb steals secrets from people's dreams. For one last job, he has to do the opposite: plant an idea in a businessman's head without him noticing.",
     streaming_options: [
-      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Still one of the most fun blockbusters of its era. The hallway fight holds up, and people are still arguing about the spinning top at the end. A good one to rewatch with someone who has never seen it."
@@ -65,7 +67,8 @@ const moviesData = [
     synopsis: "Crops are failing and Earth is running out of time. Former pilot Cooper leaves his kids behind to fly through a wormhole and look for a planet humans can live on.",
     streaming_options: [
       { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
-      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" }
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "The science gets heavy in places, but the father and daughter story is what people remember. The water planet scene and that organ score from Hans Zimmer stay with you."
   },
@@ -81,6 +84,7 @@ const moviesData = [
     synopsis: "Batman, Commissioner Gordon and Harvey Dent are close to breaking Gotham's mob. Then the Joker shows up and starts testing how far each of them will go.",
     streaming_options: [
       { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Plays more like a crime movie than a superhero movie, which is why it has aged so well. Heath Ledger's Joker is as unsettling now as it was in 2008."
@@ -96,7 +100,10 @@ const moviesData = [
     genres: ["Action", "Adventure", "Drama"],
     synopsis: "Lucius, grandson of Marcus Aurelius, is captured when Rome takes his city and is sold to fight as a gladiator. In the arena he finds his way back toward the empire's throne.",
     streaming_options: [
-      { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" }
+      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
+      { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Not as good as the original, and it knows it. Still, Denzel Washington is clearly having a great time, and the flooded Colosseum fight is silly in the best way."
   },
@@ -111,7 +118,9 @@ const moviesData = [
     genres: ["Animation", "Family", "Comedy", "Adventure"],
     synopsis: "Riley is 13 now, and a hockey camp weekend brings new emotions into her head. Anxiety takes over the controls, and Joy and the others get pushed out.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Parents tend to get more out of this one than kids do. The way it shows anxiety is spot on, and it manages to be funny the whole way through. Easy family movie night pick."
   },
@@ -126,7 +135,8 @@ const moviesData = [
     genres: ["Action", "Crime", "Thriller"],
     synopsis: "With a huge bounty on his head, John Wick goes from Osaka to Berlin to Paris looking for a way to finally get free of the High Table.",
     streaming_options: [
-      { platform: "Starz", type: "Subscription", url: "https://www.starz.com" },
+      { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Long, but the action never gets lazy. The top-down shot in the Paris apartment and the stairs at Sacré-Cœur are some of the best fight scenes in years."
@@ -142,7 +152,9 @@ const moviesData = [
     genres: ["Action", "Crime", "Drama"],
     synopsis: "In his second year as Batman, Bruce Wayne follows a killer called the Riddler, who is going after Gotham's elite and leaving clues that point back at the Wayne family.",
     streaming_options: [
-      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" }
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "A detective story first and an action movie second. It is dark, rainy and slow on purpose. If you liked Se7en or Zodiac, this is the Batman for you."
   },
@@ -157,7 +169,9 @@ const moviesData = [
     genres: ["Sci-Fi", "Adventure", "Action"],
     synopsis: "Jake Sully and Neytiri now have a family. When an old enemy comes back for them, they leave the forest and hide with an ocean clan on Pandora's reefs.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "The story is simple, but the underwater scenes look unreal even on a TV. Give yourself an evening for it, it runs over three hours."
   },
@@ -172,7 +186,8 @@ const moviesData = [
     genres: ["Animation", "Action", "Adventure", "Sci-Fi"],
     synopsis: "Miles Morales follows Gwen Stacy into the multiverse and meets a whole society of Spider-People. They have rules about what has to happen to him, and Miles does not agree.",
     streaming_options: [
-      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Every world has its own art style and somehow it all works. Heads up: it ends on a cliffhanger, so do not expect a finished story."
@@ -188,8 +203,10 @@ const moviesData = [
     genres: ["Action", "Drama"],
     synopsis: "Thirty years after the first film, Pete Mitchell is called back to train young Top Gun pilots for a near-impossible mission, including the son of his late friend Goose.",
     streaming_options: [
+      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
       { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
-      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" }
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "A crowd pleaser in the old-school sense. The flying is real and you can feel it. You do not need to have seen the 1986 movie, but it helps with a couple of scenes."
   },
@@ -205,6 +222,7 @@ const moviesData = [
     synopsis: "Life in Barbieland is perfect until Barbie starts thinking about death. She and Ken head to the real world to find out what is wrong, and it does not go to plan.",
     streaming_options: [
       { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Funnier than it had any right to be. Ryan Gosling steals most of his scenes, and \"I'm Just Ken\" will be stuck in your head for a week."
@@ -220,7 +238,7 @@ const moviesData = [
     genres: ["Action", "Sci-Fi", "Adventure", "Comedy"],
     synopsis: "Evelyn runs a laundromat, is behind on her taxes and her marriage is falling apart. Then she learns she can jump into other versions of her life, and only she can stop a threat to all of them.",
     streaming_options: [
-      { platform: "Paramount+ with Showtime", type: "Subscription", url: "https://www.paramountplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Weird, loud and messy, and then it hits you with a quiet scene about family that you will not see coming. Go in knowing as little as possible."
@@ -236,7 +254,9 @@ const moviesData = [
     genres: ["Action", "Adventure", "Sci-Fi", "Fantasy"],
     synopsis: "Paralyzed ex-Marine Jake Sully is sent to the moon Pandora in a Na'vi body to win over the locals. He ends up switching sides when the mining company moves in.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "The plot is familiar, but there is a reason it was the biggest movie in the world for years. Worth a rewatch before the sequels."
   },
@@ -251,7 +271,9 @@ const moviesData = [
     genres: ["Action", "Sci-Fi", "Adventure"],
     synopsis: "Loki steals the Tesseract and brings an alien army toward Earth. Nick Fury puts Iron Man, Captain America, Thor, Hulk, Black Widow and Hawkeye on one team, and they do not get along.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "The one that made team-up movies a thing. The jokes still land and the Battle of New York is a blast. Good starting point if you are new to Marvel."
   },
@@ -266,7 +288,9 @@ const moviesData = [
     genres: ["Action", "Adventure", "Sci-Fi"],
     synopsis: "Five years after Thanos wiped out half of all life, the Avengers who are left get one last chance to undo it, and it means going back in time.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "A victory lap for ten years of Marvel movies. It works best if you have seen Infinity War and a few of the others. The final battle is pure fan service and that is fine."
   },
@@ -281,7 +305,9 @@ const moviesData = [
     genres: ["Comedy", "Thriller", "Drama"],
     synopsis: "The broke Kim family talks its way, one by one, into jobs with the rich Park family. The plan works well, until something in the Parks' house changes everything.",
     streaming_options: [
-      { platform: "Hulu", type: "Subscription", url: "https://www.hulu.com" }
+      { platform: "Kanopy (library card)", type: "Free", url: "https://www.kanopy.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Starts as a dark comedy and turns into something much tenser. Do not read anything about it before watching. Subtitles are worth it, we promise."
   },
@@ -296,7 +322,8 @@ const moviesData = [
     genres: ["Comedy", "Crime", "Mystery", "Thriller"],
     synopsis: "Crime novelist Harlan Thrombey is found dead the morning after his 85th birthday. Detective Benoit Blanc moves in on his family, and everyone has a reason to lie.",
     streaming_options: [
-      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" }
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "A proper whodunit with a great cast who all seem to be having fun. Daniel Craig's accent alone is worth it. Then watch Glass Onion on Netflix."
   },
@@ -311,7 +338,9 @@ const moviesData = [
     genres: ["Action", "Comedy", "Sci-Fi"],
     synopsis: "The TVA pulls Wade Wilson out of retirement with news that his world is ending. To save it, he teams up with a very reluctant Wolverine from another timeline.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Lots of cameos and in-jokes, so it plays better if you know your Marvel and Fox history. Not for kids, despite being on Disney+."
   },
@@ -327,6 +356,7 @@ const moviesData = [
     synopsis: "Taken from her home as a child, Furiosa grows up between two warlords, Dementus and Immortan Joe, and spends years planning her way back.",
     streaming_options: [
       { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Slower and more of an epic than Fury Road, but the war rig sequence in the middle is incredible. Chris Hemsworth makes a great, annoying villain."
@@ -342,8 +372,9 @@ const moviesData = [
     genres: ["Sci-Fi", "Action", "Adventure"],
     synopsis: "Generations after Caesar, a young ape named Noa loses his clan to a ruler who has twisted Caesar's words. He sets out with a human girl who knows more than she says.",
     streaming_options: [
-      { platform: "Hulu", type: "Subscription", url: "https://www.hulu.com" },
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "A solid adventure that you can watch without seeing the earlier trilogy. The effects on the apes are so good you stop noticing them."
   },
@@ -358,7 +389,7 @@ const moviesData = [
     genres: ["Action", "Adventure", "Thriller"],
     synopsis: "Former storm chaser Kate goes back to Oklahoma to test a new system and ends up working with Tyler, a YouTube tornado wrangler she cannot stand.",
     streaming_options: [
-      { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Exactly what you want from a summer disaster movie. Glen Powell is charming, the storms sound huge, and nobody is pretending this is high art."
@@ -374,7 +405,9 @@ const moviesData = [
     genres: ["Fantasy", "Comedy", "Horror"],
     synopsis: "After a family death, three generations of Deetz women go back to Winter River. When Lydia's daughter opens a door to the afterlife, the only one who can help is the ghost Lydia hoped to never see again.",
     streaming_options: [
-      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" }
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Feels like a Tim Burton movie from the 90s, in a good way. Michael Keaton slips back into the role like he never left. A good pick for October."
   },
@@ -389,7 +422,8 @@ const moviesData = [
     genres: ["Fantasy", "Drama", "Romance", "Music"],
     synopsis: "Long before Dorothy, green-skinned Elphaba and popular Glinda become unlikely roommates at Shiz University. Their friendship gets tested once they meet the Wizard.",
     streaming_options: [
-      { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
+      { platform: "Hulu", type: "Subscription", url: "https://www.hulu.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Cynthia Erivo and Ariana Grande are both great, and \"Defying Gravity\" is a goosebumps moment. It covers only the first act of the stage show, and Wicked: For Good finishes the story."
@@ -405,7 +439,9 @@ const moviesData = [
     genres: ["Animation", "Adventure", "Family", "Fantasy"],
     synopsis: "Three years after her first trip, Moana gets a call from her ancestors. She puts together a new crew and sails toward a lost island cursed by an angry god.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Kids will love it. Adults may find the songs less catchy than the first film's, but the ocean looks gorgeous and Maui is still fun."
   },
@@ -420,7 +456,9 @@ const moviesData = [
     genres: ["Horror", "Fantasy", "Drama"],
     synopsis: "In 1830s Germany, young Ellen Hutter is haunted by an ancient vampire, Count Orlok. When her husband travels to his castle on business, the count follows him home.",
     streaming_options: [
-      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" }
+      { platform: "Hulu", type: "Subscription", url: "https://www.hulu.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Gothic horror done properly, cold, dark and genuinely creepy. Lily-Rose Depp throws herself into it. Watch with the lights off, not with the kids."
   },
@@ -436,6 +474,7 @@ const moviesData = [
     synopsis: "Still grieving, the Sully family runs into the Ash People, a fire-worshipping Na'vi clan led by Varang, who has no interest in peace with anyone.",
     streaming_options: [
       { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "More of what you liked in The Way of Water, plus a properly scary new villain. Watch the second film first, this one picks up right after it."
@@ -466,7 +505,7 @@ const moviesData = [
     genres: ["Action", "Adventure", "Sci-Fi"],
     synopsis: "Nobody remembers who Peter Parker is anymore. He is living alone in New York, working as Spider-Man full time, and trying to build a life from scratch.",
     streaming_options: [
-      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "A smaller, street-level Spider-Man story, and that is a nice change after the multiverse movies. Tom Holland is still the best part."
@@ -483,6 +522,7 @@ const moviesData = [
     synopsis: "Vito Corleone runs one of New York's most powerful crime families. When an attempt on his life goes wrong, his youngest son Michael, the one who wanted nothing to do with the business, is pulled in.",
     streaming_options: [
       { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "It earns every bit of its reputation. Watch how Al Pacino changes from the first scene to the last. Slow by today's standards, so pick a night when you can give it your full attention."
@@ -515,6 +555,8 @@ const moviesData = [
     synopsis: "Sitting at a bus stop, Forrest tells strangers his life story: football star, war hero, shrimp boat captain, and the whole time in love with his childhood friend Jenny.",
     streaming_options: [
       { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
+      { platform: "Kanopy (library card)", type: "Free", url: "https://www.kanopy.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Sweet, funny and a little sad. Tom Hanks makes a character that could have been a joke into someone you root for. Good one to watch with your parents."
@@ -530,7 +572,7 @@ const moviesData = [
     genres: ["Action", "Sci-Fi"],
     synopsis: "Office worker and part-time hacker Neo is contacted by Morpheus, who tells him the world he lives in isn't real. Taking the red pill shows him what is.",
     streaming_options: [
-      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Changed how action movies looked for the next decade. The lobby shootout and bullet time still feel cool. The sequels are optional, this one stands on its own."
@@ -546,6 +588,8 @@ const moviesData = [
     genres: ["Drama", "Romance"],
     synopsis: "On the Titanic's first voyage, rich and unhappy Rose meets Jack, a broke artist who won the ticket in a card game. They fall for each other days before the ship hits an iceberg.",
     streaming_options: [
+      { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
+      { platform: "Kanopy (library card)", type: "Free", url: "https://www.kanopy.com" },
       { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
@@ -563,6 +607,7 @@ const moviesData = [
     synopsis: "A billionaire has brought dinosaurs back to life for a new theme park. He invites a few scientists for a preview weekend, and then the power goes out.",
     streaming_options: [
       { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Over 30 years old and the T. rex still looks better than most CGI today. The kitchen scene with the raptors is a perfect bit of suspense. Better than every sequel."
@@ -578,7 +623,9 @@ const moviesData = [
     genres: ["Action", "Adventure", "Sci-Fi"],
     synopsis: "Thanos is collecting the six Infinity Stones so he can wipe out half of all life with a snap. The Avengers and the Guardians of the Galaxy try to stop him.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Thanos is the main character here, and that's why it works. The ending was a genuine shock in theaters. Watch it right before Endgame."
   },
@@ -593,7 +640,9 @@ const moviesData = [
     genres: ["Action", "Adventure", "Sci-Fi"],
     synopsis: "After his father's death, T'Challa comes home to the hidden African nation of Wakanda to take the throne. Then Killmonger shows up with his own claim to it.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "One of the few Marvel movies where the villain has a point. Chadwick Boseman is calm and regal, and Wakanda looks like nowhere else in the MCU."
   },
@@ -608,7 +657,9 @@ const moviesData = [
     genres: ["Animation", "Family", "Drama"],
     synopsis: "Young lion Simba is meant to be king after his father Mufasa. When his uncle Scar takes the throne, Simba runs away and has to decide whether to go back.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "The animated original, not the 2019 remake. The opening song is still an all-timer, and the stampede scene will hit harder than you remember. Keep tissues nearby."
   },
@@ -623,6 +674,7 @@ const moviesData = [
     genres: ["Action", "Adventure", "Sci-Fi"],
     synopsis: "Everyone now knows Peter Parker is Spider-Man. He asks Doctor Strange to make the world forget, the spell goes wrong, and villains from other universes start showing up.",
     streaming_options: [
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
       { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
@@ -640,6 +692,7 @@ const moviesData = [
     synopsis: "Arthur Fleck is a struggling party clown and wannabe comedian in a run-down Gotham City. As one thing after another goes wrong in his life, he starts to fall apart.",
     streaming_options: [
       { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Not a superhero movie at all. It's a grim character study, and Joaquin Phoenix won the Oscar for it. Heavy and uncomfortable, which is the point."
@@ -655,7 +708,7 @@ const moviesData = [
     genres: ["Action", "Adventure", "Sci-Fi"],
     synopsis: "In a desert wasteland, Imperator Furiosa escapes a warlord with five of his wives. Max, a drifter who was just trying to survive, ends up driving alongside her.",
     streaming_options: [
-      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Basically one two-hour car chase, and it never gets boring. Most of the stunts are real. Watch it before Furiosa, the prequel."
@@ -672,6 +725,7 @@ const moviesData = [
     synopsis: "House Atreides is given control of Arrakis, the desert planet that produces the most valuable substance in the universe. It's a trap, and young Paul Atreides is caught in the middle.",
     streaming_options: [
       { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "A lot of setup, and it ends mid-story, but it looks and sounds huge. You need this one to follow Part Two."
@@ -687,7 +741,7 @@ const moviesData = [
     genres: ["Adventure", "Comedy", "Sci-Fi"],
     synopsis: "Teenager Marty McFly is accidentally sent back to 1955 in a time machine built from a DeLorean. He gets in the way of his parents meeting and has to fix it before he disappears.",
     streaming_options: [
-      { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "As close to a perfect fun movie as it gets. Every setup pays off, and it works for all ages. If you have kids who haven't seen it, fix that this weekend."
@@ -703,7 +757,9 @@ const moviesData = [
     genres: ["Animation", "Family", "Comedy"],
     synopsis: "Woody the cowboy is Andy's favorite toy, until Buzz Lightyear arrives for his birthday. The two rivals get lost outside the house and have to work together to get home.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "The first fully computer-animated feature, and the story is why it lasted. Short, funny and sweet. All four movies are worth watching in order."
   },
@@ -718,7 +774,9 @@ const moviesData = [
     genres: ["Adventure", "Action", "Sci-Fi"],
     synopsis: "Farm boy Luke Skywalker finds a message from Princess Leia hidden in a droid. With an old Jedi, a smuggler and a Wookiee, he sets out to rescue her from the Empire.",
     streaming_options: [
-      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" }
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Where it all started. Simple good-versus-evil story told really well, and it's still the best place to start the saga."
   },
@@ -733,10 +791,11 @@ const moviesData = [
     genres: ["Fantasy", "Adventure", "Family"],
     synopsis: "On his 11th birthday, Harry finds out he's a wizard and gets a place at Hogwarts. He makes his first real friends and learns the truth about how his parents died.",
     streaming_options: [
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
       { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
-    editorial_review: "Cozy and full of wonder, more of a kids' movie than the later ones. Perfect for a holiday rewatch. The series moves between HBO Max and Peacock, so check both before renting."
+    editorial_review: "Cozy and full of wonder, more of a kids' movie than the later ones. Perfect for a holiday rewatch, and the rest of the series is usually on the same service."
   },
   {
     slug: "pulp-fiction",
@@ -749,6 +808,7 @@ const moviesData = [
     genres: ["Crime", "Thriller"],
     synopsis: "Two hitmen, a boxer who won't throw a fight, a gangster's wife and a pair of diner robbers. Their stories in Los Angeles cross over, told out of order.",
     streaming_options: [
+      { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
       { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
