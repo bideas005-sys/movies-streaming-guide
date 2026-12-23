@@ -9,18 +9,24 @@
   It writes:
     - movies/<slug>.html  one page per movie, with Movie, FAQ and breadcrumb schema
     - the movie grid on index.html (between the MOVIES:START and MOVIES:END comments)
+    - <list>.html  the service and genre pages set up in lists.js
+    - 404.html
+    - the shared <head> links and footer on the hand-written pages
     - sitemap.xml
 
   No packages to install. Any recent version of Node works.
+  If you use new Tailwind classes, rebuild styles.css too (see README.md).
 */
 
 const fs = require("fs");
 const path = require("path");
 const { moviesData, SITE_DOMAIN } = require("./movies.js");
+const lists = require("./lists.js");
 
 const SITE = SITE_DOMAIN;
 const SITE_NAME = "StreamScope";
-const LAST_CHECKED = "2026-12-19";
+const LAST_CHECKED = "2026-12-19"; // when we last checked availability
+const LAST_UPDATED = "2026-12-23"; // when page content last changed (sitemap lastmod)
 const OG_IMAGE = `${SITE}/og-image.png`;
 const TMDB_API_KEY = "9c0f9a075f8e2a619ccbf639bb2ae895";
 const FALLBACK_POSTER = "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80";
@@ -59,7 +65,26 @@ function trimTo(s, max) {
   return cut.slice(0, cut.lastIndexOf(" ")) + "…";
 }
 
+// Amazon and Apple have a public search page, so send people to the movie
+// rather than the store's front page.
+function watchUrl(o, m) {
+  const q = encodeURIComponent(m.title);
+  if (o.platform === "Prime Video") return `https://www.amazon.com/s?k=${q}&i=instant-video`;
+  if (o.platform === "Apple TV") return `https://tv.apple.com/us/search?term=${q}`;
+  return o.url;
+}
+
+function joinNames(names) {
+  if (names.length < 2) return names.join("");
+  return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+}
+
 // ---------- shared layout (also used for the hand-written pages) ----------
+
+const HEAD_LINKS = `<link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/styles.css" />`;
 
 function head({ title, description, urlPath, ogType = "website", schema = [], extra = "", noindex = false }) {
   const url = SITE + urlPath;
@@ -99,8 +124,7 @@ function head({ title, description, urlPath, ogType = "website", schema = [], ex
   <meta name="twitter:image" content="${OG_IMAGE}" />
   <meta name="theme-color" content="#020617" />
 ${extra}
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  ${HEAD_LINKS}
   ${schema.map(jsonLd).join("\n  ")}
 </head>`;
 }
@@ -136,7 +160,7 @@ function footer() {
   return `
   <footer class="bg-slate-950 border-t border-slate-800 mt-16 text-slate-400 text-sm">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-slate-800">
         <div>
           <a href="/" class="text-lg font-extrabold text-white flex items-center gap-3 mb-3">
             <span class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400">
@@ -155,6 +179,12 @@ function footer() {
             <li><a href="/blog.html" class="hover:text-white transition">Streaming guides</a></li>
             <li><a href="/about.html" class="hover:text-white transition">About us</a></li>
             <li><a href="/contact.html" class="hover:text-white transition">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-amber-400 font-bold mb-3 uppercase tracking-wider text-xs">Browse</p>
+          <ul class="space-y-2">
+${lists.map(l => `            <li><a href="/${l.slug}.html" class="hover:text-white transition">${esc(l.label)}</a></li>`).join("\n")}
           </ul>
         </div>
         <div>
@@ -184,7 +214,7 @@ const ORG = {
   "@id": `${SITE}/#organization`,
   name: SITE_NAME,
   url: `${SITE}/`,
-  logo: { "@type": "ImageObject", url: `${SITE}/favicon.svg` }
+  logo: { "@type": "ImageObject", url: `${SITE}/logo.png`, width: 512, height: 512 }
 };
 
 function breadcrumb(items) {
@@ -203,9 +233,7 @@ function breadcrumb(items) {
 // ---------- movie pages ----------
 
 function platformList(m) {
-  const names = m.streaming_options.map(o => o.platform);
-  if (names.length === 1) return names[0];
-  return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
+  return joinNames(m.streaming_options.map(o => o.platform));
 }
 
 function movieFaq(m) {
@@ -284,12 +312,8 @@ function moviePage(m) {
       contentRating: `MPAA ${m.rating}`,
       duration: isoDuration(m.runtime),
       director: m.director.split(",").map(n => ({ "@type": "Person", name: n.trim() })),
-      sameAs: `https://www.themoviedb.org/movie/${m.tmdb_id}`,
-      review: {
-        "@type": "Review",
-        author: { "@id": ORG["@id"], "@type": "Organization", name: SITE_NAME },
-        reviewBody: m.editorial_review
-      }
+      // No "review" here: Google only accepts review markup that has a rating.
+      sameAs: `https://www.themoviedb.org/movie/${m.tmdb_id}`
     },
     breadcrumb([
       { name: "Movies", path: "/" },
@@ -308,7 +332,7 @@ function moviePage(m) {
 
   const options = m.streaming_options.map(o => `
               <li>
-                <a href="${esc(o.url)}" target="_blank" rel="nofollow noopener" class="flex items-center justify-between gap-3 bg-slate-950 border border-slate-800 hover:border-amber-500/60 px-4 py-3.5 rounded-xl transition">
+                <a href="${esc(watchUrl(o, m))}" target="_blank" rel="nofollow noopener" class="flex items-center justify-between gap-3 bg-slate-950 border border-slate-800 hover:border-amber-500/60 px-4 py-3.5 rounded-xl transition">
                   <span class="font-semibold text-white">${esc(o.platform)}</span>
                   <span class="text-xs text-slate-400">${esc(o.type)} &rarr;</span>
                 </a>
@@ -390,6 +414,7 @@ ${header("home")}
       <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">${relatedHtml}
       </ul>
     </section>` : ""}
+${browseSection("Keep browsing", lists.filter(l => inList(l, m)))}
   </main>
 ${footer()}
   <script>
@@ -404,6 +429,135 @@ ${footer()}
 </body>
 </html>
 `;
+}
+
+// ---------- list pages ----------
+
+function inList(l, m) {
+  return l.service
+    ? m.streaming_options.some(o => o.platform === l.service)
+    : m.genres.some(g => l.genres.includes(g));
+}
+
+function browseSection(heading, items) {
+  if (!items.length) return "";
+  return `
+    <section aria-labelledby="browse-h" class="mt-12">
+      <h2 id="browse-h" class="text-xl font-bold text-white mb-4">${heading}</h2>
+      ${listLinks(items)}
+    </section>`;
+}
+
+function listLinks(items, cls = "") {
+  return `<ul class="flex flex-wrap gap-3${cls}">
+${items.map(l => `        <li><a href="/${l.slug}.html" class="inline-block bg-slate-900 border border-slate-800 hover:border-amber-500/50 rounded-xl px-4 py-3 text-sm font-semibold text-white transition">${esc(l.label)}</a></li>`).join("\n")}
+      </ul>`;
+}
+
+function whereToWatch(m) {
+  if (m.streaming_options.some(o => /theater/i.test(o.platform))) return "In theaters only.";
+  const incl = m.streaming_options.filter(o => /subscription|free/i.test(o.type)).map(o => o.platform);
+  const paid = m.streaming_options.filter(o => /rent|buy/i.test(o.type)).map(o => o.platform);
+  return [
+    incl.length ? `Included with ${joinNames(incl)}.` : "Not included with a subscription we track.",
+    paid.length ? `Rent or buy on ${joinNames(paid)}.` : ""
+  ].filter(Boolean).join(" ");
+}
+
+function listPage(l) {
+  const urlPath = `/${l.slug}.html`;
+  const movies = moviesData.filter(m => inList(l, m));
+  const n = movies.length;
+  const heading = l.service ? `${n} movies on ${l.service} worth watching` : l.heading;
+  const base = l.service ? `${n} Movies on ${l.service} Worth Watching (${LAST_CHECKED.slice(0, 4)})` : l.heading;
+  const title = [`${base} | StreamScope`, base].find(t => t.length <= 60) || base;
+  const picks = joinNames(movies.map(m => m.title).filter(t => t.length < 24).slice(0, 3));
+  const description = trimTo(l.service
+    ? `${n} movies streaming on ${l.service} in the US, including ${picks}, with a short take on each.`
+    : `${n} ${l.noun} movies and where to stream, rent or buy each one in the US, including ${picks}.`, 158);
+
+  const schema = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": SITE + urlPath,
+      url: SITE + urlPath,
+      name: heading,
+      inLanguage: "en-US",
+      isPartOf: { "@id": `${SITE}/#website` },
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: n,
+        itemListElement: movies.map((m, i) => ({
+          "@type": "ListItem", position: i + 1, url: `${SITE}/movies/${m.slug}.html`, name: m.title
+        }))
+      }
+    },
+    breadcrumb([{ name: "Movies", path: "/" }, { name: l.label, path: urlPath }])
+  ];
+
+  const items = movies.map(m => `
+      <li class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+        <h2 class="text-xl font-bold text-white mb-1"><a href="/movies/${m.slug}.html" class="hover:text-amber-400 transition">${esc(m.title)} (${m.release_year})</a></h2>
+        <p class="text-xs text-slate-400 mb-3">${esc(m.genres.join(", "))} &middot; ${esc(m.runtime)} &middot; Rated ${esc(m.rating)}</p>
+        <p class="text-slate-300 leading-relaxed mb-3">${esc(m.editorial_review)}</p>
+        <p class="text-sm text-slate-400"><span class="text-amber-400 font-semibold">Where:</span> ${esc(whereToWatch(m))}</p>
+      </li>`).join("");
+
+  return `${head({ title, description, urlPath, schema })}
+${header()}
+  <main class="max-w-5xl mx-auto px-4 py-10 flex-grow w-full">
+    <nav aria-label="Breadcrumb" class="text-xs text-slate-400 mb-6">
+      <ol class="flex flex-wrap gap-2">
+        <li><a href="/" class="hover:text-amber-400">Movies</a></li>
+        <li aria-hidden="true">/</li>
+        <li class="text-slate-200" aria-current="page">${esc(l.label)}</li>
+      </ol>
+    </nav>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight mb-3">${esc(heading)}</h1>
+    <p class="text-xs text-slate-500 mb-6">Availability last checked <time datetime="${LAST_CHECKED}">${prettyDate(LAST_CHECKED)}</time> &middot; US only</p>
+    <div class="space-y-4 text-slate-300 leading-relaxed max-w-3xl mb-10">
+${l.intro.map(p => `      <p>${esc(p)}</p>`).join("\n")}
+    </div>
+    <ul class="space-y-5">${items}
+    </ul>
+    <p class="text-slate-400 leading-relaxed mt-10">Only want one of these? Renting can be cheaper than a month of another app. Our <a href="/subscription-vs-renting-movies-guide.html" class="text-amber-400 underline hover:text-amber-300">subscribe vs. rent guide</a> has a simple rule for it.</p>
+${browseSection("More lists", lists.filter(o => o !== l))}
+  </main>
+${footer()}</body>
+</html>
+`;
+}
+
+function notFoundPage() {
+  // A 404 has no address of its own, so it gets no canonical.
+  const top = head({ title: "Page Not Found | StreamScope", description: "That page does not exist. Browse our movie list instead.", urlPath: "/404.html", noindex: true })
+    .replace(/  <link rel="canonical".*\n/, "");
+  return `${top}
+${header()}
+  <main class="max-w-5xl mx-auto px-4 py-20 flex-grow w-full text-center">
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">We can't find that page</h1>
+    <p class="text-slate-400 mb-8">The link may be old or mistyped. <a href="/" class="text-amber-400 underline hover:text-amber-300">See all movies</a> or try one of these lists.</p>
+      ${listLinks(lists, " justify-center")}
+  </main>
+${footer()}</body>
+</html>
+`;
+}
+
+// ---------- hand-written pages ----------
+
+// Keeps the icon/stylesheet links and the footer the same on every page.
+function syncLayout() {
+  const files = [...STATIC_PAGES.map(p => (p.path === "/" ? "index.html" : p.path.slice(1))), "movie.html"];
+  for (const f of files) {
+    const file = path.join(__dirname, f);
+    const html = fs.readFileSync(file, "utf8");
+    const links = /<link rel="icon"[\s\S]*?(?:<script src="https:\/\/cdn\.tailwindcss\.com"><\/script>|<link rel="stylesheet" href="\/styles\.css" \/>)/;
+    const foot = /  <footer[\s\S]*?<\/footer>/;
+    if (!links.test(html) || !foot.test(html)) throw new Error(`${f}: could not find the head links or the footer`);
+    fs.writeFileSync(file, html.replace(links, () => HEAD_LINKS).replace(foot, () => footer().trim().replace(/^/, "  ")));
+  }
 }
 
 // ---------- index grid ----------
@@ -433,6 +587,10 @@ function buildIndexGrid() {
   if (i === -1 || j === -1) throw new Error("index.html is missing the MOVIES:START / MOVIES:END markers");
   const cards = moviesData.map(movieCard).join("\n");
   html = html.slice(0, i + start.length) + "\n" + cards + "\n        " + html.slice(j);
+
+  // Links to the list pages, above the grid.
+  html = html.replace(/<!-- LISTS:START -->[\s\S]*?<!-- LISTS:END -->/,
+    () => `<!-- LISTS:START -->\n      ${listLinks(lists)}\n      <!-- LISTS:END -->`);
 
   // Keep the ItemList schema in step with the grid.
   const list = {
@@ -475,13 +633,14 @@ const STATIC_PAGES = [
 function buildSitemap() {
   const urls = [
     ...STATIC_PAGES,
+    ...lists.map(l => ({ path: `/${l.slug}.html`, changefreq: "weekly", priority: "0.8" })),
     ...moviesData.map(m => ({ path: `/movies/${m.slug}.html`, changefreq: "weekly", priority: "0.6" }))
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url>
     <loc>${SITE}${u.path}</loc>
-    <lastmod>${LAST_CHECKED}</lastmod>
+    <lastmod>${LAST_UPDATED}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
     <priority>${u.priority}</priority>
   </url>`).join("\n")}
@@ -496,9 +655,12 @@ if (require.main === module) {
   const dir = path.join(__dirname, "movies");
   fs.mkdirSync(dir, { recursive: true });
   for (const m of moviesData) fs.writeFileSync(path.join(dir, `${m.slug}.html`), moviePage(m));
+  for (const l of lists) fs.writeFileSync(path.join(__dirname, `${l.slug}.html`), listPage(l));
+  fs.writeFileSync(path.join(__dirname, "404.html"), notFoundPage());
   buildIndexGrid();
+  syncLayout();
   buildSitemap();
-  console.log(`Built ${moviesData.length} movie pages, the index grid and sitemap.xml`);
+  console.log(`Built ${moviesData.length} movie pages, ${lists.length} list pages, the index grid and sitemap.xml`);
 }
 
 module.exports = { head, header, footer, breadcrumb, ORG, SITE, SITE_NAME, LAST_CHECKED, esc, prettyDate };

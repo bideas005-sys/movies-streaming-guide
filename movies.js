@@ -485,7 +485,7 @@ const moviesData = [
     tmdb_id: 1003596,
     release_year: 2026,
     rating: "PG-13",
-    runtime: "165 min",
+    runtime: "151 min",
     director: "Anthony Russo, Joe Russo",
     genres: ["Action", "Adventure", "Sci-Fi"],
     synopsis: "Victor von Doom is coming for the multiverse, and the Avengers, the X-Men, the Fantastic Four and others have to work together to stop him.",
