@@ -33,12 +33,12 @@
   <meta name="twitter:description" content="Stream Harry Potter and the Sorcerer's Stone (2001) on HBO Max, Prime Video and Apple TV. Runtime 152 min, rated PG. Checked December 19, 2026." />
   <meta name="twitter:image" content="https://moviesstreamingguide.online/og-image.png" />
   <meta name="theme-color" content="#020617" />
-
+  <link rel="preconnect" href="https://image.tmdb.org" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Movie","@id":"https://moviesstreamingguide.online/movies/harry-potter-and-the-sorcerers-stone.html#movie","name":"Harry Potter and the Sorcerer's Stone","url":"https://moviesstreamingguide.online/movies/harry-potter-and-the-sorcerers-stone.html","dateCreated":"2001","description":"On his 11th birthday, Harry finds out he's a wizard and gets a place at Hogwarts. He makes his first real friends and learns the truth about how his parents died.","genre":["Fantasy","Adventure","Family"],"contentRating":"MPAA PG","duration":"PT2H32M","director":[{"@type":"Person","name":"Chris Columbus"}],"sameAs":"https://www.themoviedb.org/movie/671"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Movie","@id":"https://moviesstreamingguide.online/movies/harry-potter-and-the-sorcerers-stone.html#movie","name":"Harry Potter and the Sorcerer's Stone","url":"https://moviesstreamingguide.online/movies/harry-potter-and-the-sorcerers-stone.html","image":"https://image.tmdb.org/t/p/w780/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg","dateCreated":"2001","description":"On his 11th birthday, Harry finds out he's a wizard and gets a place at Hogwarts. He makes his first real friends and learns the truth about how his parents died.","genre":["Fantasy","Adventure","Family"],"contentRating":"MPAA PG","duration":"PT2H32M","director":[{"@type":"Person","name":"Chris Columbus"}],"sameAs":"https://www.themoviedb.org/movie/671"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Movies","item":"https://moviesstreamingguide.online/"},{"@type":"ListItem","position":2,"name":"Harry Potter and the Sorcerer's Stone","item":"https://moviesstreamingguide.online/movies/harry-potter-and-the-sorcerers-stone.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I watch Harry Potter and the Sorcerer's Stone?","acceptedAnswer":{"@type":"Answer","text":"As of December 19, 2026, you can watch Harry Potter and the Sorcerer's Stone in the US on HBO Max, Prime Video and Apple TV."}},{"@type":"Question","name":"Can I watch Harry Potter and the Sorcerer's Stone with a subscription?","acceptedAnswer":{"@type":"Answer","text":"Yes. It's included with a HBO Max subscription, so there's nothing extra to pay if you already have it."}},{"@type":"Question","name":"Can I rent Harry Potter and the Sorcerer's Stone instead?","acceptedAnswer":{"@type":"Answer","text":"Yes, Prime Video and Apple TV both rent and sell it digitally. Renting usually makes sense if you only plan to watch it once."}},{"@type":"Question","name":"How long is Harry Potter and the Sorcerer's Stone?","acceptedAnswer":{"@type":"Answer","text":"Harry Potter and the Sorcerer's Stone runs 152 min and is rated PG."}}]}</script>
 </head>
@@ -76,7 +76,7 @@
     <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
         <div class="md:col-span-1">
-          <img id="poster" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80" data-tmdb="671" alt="Harry Potter and the Sorcerer's Stone (2001) movie poster" width="500" height="750" class="w-full rounded-xl shadow-2xl border border-slate-800 object-cover aspect-[2/3]" />
+          <img src="https://image.tmdb.org/t/p/w500/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg" srcset="https://image.tmdb.org/t/p/w342/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg 342w, https://image.tmdb.org/t/p/w500/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg 500w, https://image.tmdb.org/t/p/w780/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg 780w" sizes="(min-width: 768px) 290px, 90vw" alt="Harry Potter and the Sorcerer's Stone (2001) movie poster" width="500" height="750" fetchpriority="high" class="w-full rounded-xl shadow-2xl border border-slate-800 object-cover aspect-[2/3]" />
           <dl class="mt-6 text-sm">
                 <div class="flex justify-between gap-4 py-2 border-b border-slate-800 last:border-0"><dt class="text-slate-400">Released</dt><dd class="text-slate-200 text-right">2001</dd></div>
                 <div class="flex justify-between gap-4 py-2 border-b border-slate-800 last:border-0"><dt class="text-slate-400">Rated</dt><dd class="text-slate-200 text-right">PG</dd></div>
@@ -237,15 +237,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      var img = document.getElementById("poster");
-      fetch("https://api.themoviedb.org/3/movie/" + img.dataset.tmdb + "?api_key=9c0f9a075f8e2a619ccbf639bb2ae895")
-        .then(function (r) { return r.json(); })
-        .then(function (d) { if (d.poster_path) img.src = "https://image.tmdb.org/t/p/w500" + d.poster_path; })
-        .catch(function () {});
-    })();
-  </script>
 </body>
 </html>

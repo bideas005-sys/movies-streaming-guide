@@ -5,7 +5,8 @@ Static site at https://moviesstreamingguide.online that shows where movies are s
 ## Adding or changing a movie
 
 1. Edit `movies.js` (copy an existing entry and change the fields).
-2. Run `node build.js`.
+2. Run `TMDB_API_KEY=your_key node posters.js` to fill in the poster (only needed for new movies).
+3. Run `node build.js`.
 
 That rebuilds:
 - `movies/<slug>.html`, one page per movie with Movie, FAQ and breadcrumb schema

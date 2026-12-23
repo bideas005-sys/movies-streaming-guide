@@ -33,12 +33,12 @@
   <meta name="twitter:description" content="Stream The Matrix (1999) on Prime Video and Apple TV. Runtime 136 min, rated R. Checked December 19, 2026." />
   <meta name="twitter:image" content="https://moviesstreamingguide.online/og-image.png" />
   <meta name="theme-color" content="#020617" />
-
+  <link rel="preconnect" href="https://image.tmdb.org" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Movie","@id":"https://moviesstreamingguide.online/movies/the-matrix.html#movie","name":"The Matrix","url":"https://moviesstreamingguide.online/movies/the-matrix.html","dateCreated":"1999","description":"Office worker and part-time hacker Neo is contacted by Morpheus, who tells him the world he lives in isn't real. Taking the red pill shows him what is.","genre":["Action","Sci-Fi"],"contentRating":"MPAA R","duration":"PT2H16M","director":[{"@type":"Person","name":"Lana Wachowski"},{"@type":"Person","name":"Lilly Wachowski"}],"sameAs":"https://www.themoviedb.org/movie/603"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Movie","@id":"https://moviesstreamingguide.online/movies/the-matrix.html#movie","name":"The Matrix","url":"https://moviesstreamingguide.online/movies/the-matrix.html","image":"https://image.tmdb.org/t/p/w780/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg","dateCreated":"1999","description":"Office worker and part-time hacker Neo is contacted by Morpheus, who tells him the world he lives in isn't real. Taking the red pill shows him what is.","genre":["Action","Sci-Fi"],"contentRating":"MPAA R","duration":"PT2H16M","director":[{"@type":"Person","name":"Lana Wachowski"},{"@type":"Person","name":"Lilly Wachowski"}],"sameAs":"https://www.themoviedb.org/movie/603"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Movies","item":"https://moviesstreamingguide.online/"},{"@type":"ListItem","position":2,"name":"The Matrix","item":"https://moviesstreamingguide.online/movies/the-matrix.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I watch The Matrix?","acceptedAnswer":{"@type":"Answer","text":"As of December 19, 2026, you can watch The Matrix in the US on Prime Video and Apple TV."}},{"@type":"Question","name":"Is The Matrix on Netflix?","acceptedAnswer":{"@type":"Answer","text":"Not right now. In the US it isn't included with any big subscription service at the moment, but you can rent or buy it digitally on Prime Video or Apple TV."}},{"@type":"Question","name":"How long is The Matrix?","acceptedAnswer":{"@type":"Answer","text":"The Matrix runs 136 min and is rated R."}}]}</script>
 </head>
@@ -76,7 +76,7 @@
     <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
         <div class="md:col-span-1">
-          <img id="poster" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80" data-tmdb="603" alt="The Matrix (1999) movie poster" width="500" height="750" class="w-full rounded-xl shadow-2xl border border-slate-800 object-cover aspect-[2/3]" />
+          <img src="https://image.tmdb.org/t/p/w500/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg" srcset="https://image.tmdb.org/t/p/w342/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg 342w, https://image.tmdb.org/t/p/w500/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg 500w, https://image.tmdb.org/t/p/w780/dXNAPwY7VrqMAo51EKhhCJfaGb5.jpg 780w" sizes="(min-width: 768px) 290px, 90vw" alt="The Matrix (1999) movie poster" width="500" height="750" fetchpriority="high" class="w-full rounded-xl shadow-2xl border border-slate-800 object-cover aspect-[2/3]" />
           <dl class="mt-6 text-sm">
                 <div class="flex justify-between gap-4 py-2 border-b border-slate-800 last:border-0"><dt class="text-slate-400">Released</dt><dd class="text-slate-200 text-right">1999</dd></div>
                 <div class="flex justify-between gap-4 py-2 border-b border-slate-800 last:border-0"><dt class="text-slate-400">Rated</dt><dd class="text-slate-200 text-right">R</dd></div>
@@ -226,15 +226,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      var img = document.getElementById("poster");
-      fetch("https://api.themoviedb.org/3/movie/" + img.dataset.tmdb + "?api_key=9c0f9a075f8e2a619ccbf639bb2ae895")
-        .then(function (r) { return r.json(); })
-        .then(function (d) { if (d.poster_path) img.src = "https://image.tmdb.org/t/p/w500" + d.poster_path; })
-        .catch(function () {});
-    })();
-  </script>
 </body>
 </html>

@@ -28,8 +28,7 @@ const SITE_NAME = "StreamScope";
 const LAST_CHECKED = "2026-12-19"; // when we last checked availability
 const LAST_UPDATED = "2026-12-23"; // when page content last changed (sitemap lastmod)
 const OG_IMAGE = `${SITE}/og-image.png`;
-const TMDB_API_KEY = "9c0f9a075f8e2a619ccbf639bb2ae895";
-const FALLBACK_POSTER = "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80";
+const TMDB_IMG = "https://image.tmdb.org/t/p";
 
 // ---------- helpers ----------
 
@@ -74,6 +73,14 @@ function watchUrl(o, m) {
   return o.url;
 }
 
+// src, srcset and sizes for a poster. Real URLs in the HTML, so search engines
+// and visitors without JavaScript get the right image.
+function posterAttrs(m, sizes) {
+  if (!m.poster) throw new Error(`${m.title} has no poster. Run posters.js first (see README.md).`);
+  const url = w => `${TMDB_IMG}/w${w}${m.poster}`;
+  return `src="${url(500)}" srcset="${[342, 500, 780].map(w => `${url(w)} ${w}w`).join(", ")}" sizes="${sizes}"`;
+}
+
 function joinNames(names) {
   if (names.length < 2) return names.join("");
   return names.slice(0, -1).join(", ") + " and " + names[names.length - 1];
@@ -85,6 +92,9 @@ const HEAD_LINKS = `<link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/styles.css" />`;
+
+// Opens the connection to the poster server early on pages that show posters.
+const PRECONNECT = `  <link rel="preconnect" href="https://image.tmdb.org" />`;
 
 function head({ title, description, urlPath, ogType = "website", schema = [], extra = "", noindex = false }) {
   const url = SITE + urlPath;
@@ -306,6 +316,7 @@ function moviePage(m) {
       "@id": `${SITE}${urlPath}#movie`,
       name: m.title,
       url: SITE + urlPath,
+      image: `${TMDB_IMG}/w780${m.poster}`,
       dateCreated: String(m.release_year),
       description: m.synopsis,
       genre: m.genres,
@@ -352,7 +363,7 @@ function moviePage(m) {
             <span class="text-xs text-slate-400">${r.release_year} &middot; ${esc(r.genres.slice(0, 2).join(", "))}</span>
           </a></li>`).join("");
 
-  return `${head({ title, description, urlPath, ogType: "video.movie", schema })}
+  return `${head({ title, description, urlPath, ogType: "video.movie", schema, extra: PRECONNECT })}
 ${header("home")}
   <main class="max-w-5xl mx-auto px-4 py-10 flex-grow w-full">
     <nav aria-label="Breadcrumb" class="text-xs text-slate-400 mb-6">
@@ -366,7 +377,7 @@ ${header("home")}
     <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
         <div class="md:col-span-1">
-          <img id="poster" src="${FALLBACK_POSTER}" data-tmdb="${m.tmdb_id}" alt="${esc(m.title)} (${m.release_year}) movie poster" width="500" height="750" class="w-full rounded-xl shadow-2xl border border-slate-800 object-cover aspect-[2/3]" />
+          <img ${posterAttrs(m, "(min-width: 768px) 290px, 90vw")} alt="${esc(m.title)} (${m.release_year}) movie poster" width="500" height="750" fetchpriority="high" class="w-full rounded-xl shadow-2xl border border-slate-800 object-cover aspect-[2/3]" />
           <dl class="mt-6 text-sm">
                 ${facts}
           </dl>
@@ -416,17 +427,7 @@ ${header("home")}
     </section>` : ""}
 ${browseSection("Keep browsing", lists.filter(l => inList(l, m)))}
   </main>
-${footer()}
-  <script>
-    (function () {
-      var img = document.getElementById("poster");
-      fetch("https://api.themoviedb.org/3/movie/" + img.dataset.tmdb + "?api_key=${TMDB_API_KEY}")
-        .then(function (r) { return r.json(); })
-        .then(function (d) { if (d.poster_path) img.src = "https://image.tmdb.org/t/p/w500" + d.poster_path; })
-        .catch(function () {});
-    })();
-  </script>
-</body>
+${footer()}</body>
 </html>
 `;
 }
@@ -562,10 +563,10 @@ function syncLayout() {
 
 // ---------- index grid ----------
 
-function movieCard(m) {
+function movieCard(m, i) {
   return `        <a href="/movies/${m.slug}.html" data-title="${esc(m.title.toLowerCase())}" data-genres="${esc(m.genres.join("|"))}" class="movie-card group bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-lg hover:border-amber-500/50 hover:-translate-y-1 transition-all duration-200 flex flex-col">
           <div class="relative overflow-hidden">
-            <img src="${FALLBACK_POSTER}" data-tmdb="${m.tmdb_id}" alt="${esc(m.title)} poster" width="500" height="750" loading="lazy" class="poster w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300" />
+            <img ${posterAttrs(m, "(min-width: 1024px) 270px, (min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw")} alt="${esc(m.title)} poster" width="500" height="750"${i < 4 ? "" : ' loading="lazy"'} class="poster w-full h-80 object-cover group-hover:scale-105 transition-transform duration-300" />
             <span class="absolute top-3 right-3 bg-slate-950/80 backdrop-blur text-amber-400 text-xs font-bold px-2.5 py-1 rounded-md border border-slate-700">${esc(m.rating)}</span>
           </div>
           <div class="p-4 flex flex-col flex-grow">

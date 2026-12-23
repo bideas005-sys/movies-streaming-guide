@@ -33,12 +33,12 @@
   <meta name="twitter:description" content="Stream Avengers: Endgame (2019) on Disney+, Prime Video and Apple TV. Runtime 181 min, rated PG-13. Checked December 19, 2026." />
   <meta name="twitter:image" content="https://moviesstreamingguide.online/og-image.png" />
   <meta name="theme-color" content="#020617" />
-
+  <link rel="preconnect" href="https://image.tmdb.org" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/styles.css" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Movie","@id":"https://moviesstreamingguide.online/movies/avengers-endgame.html#movie","name":"Avengers: Endgame","url":"https://moviesstreamingguide.online/movies/avengers-endgame.html","dateCreated":"2019","description":"Five years after Thanos wiped out half of all life, the Avengers who are left get one last chance to undo it, and it means going back in time.","genre":["Action","Adventure","Sci-Fi"],"contentRating":"MPAA PG-13","duration":"PT3H1M","director":[{"@type":"Person","name":"Anthony Russo"},{"@type":"Person","name":"Joe Russo"}],"sameAs":"https://www.themoviedb.org/movie/299534"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Movie","@id":"https://moviesstreamingguide.online/movies/avengers-endgame.html#movie","name":"Avengers: Endgame","url":"https://moviesstreamingguide.online/movies/avengers-endgame.html","image":"https://image.tmdb.org/t/p/w780/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg","dateCreated":"2019","description":"Five years after Thanos wiped out half of all life, the Avengers who are left get one last chance to undo it, and it means going back in time.","genre":["Action","Adventure","Sci-Fi"],"contentRating":"MPAA PG-13","duration":"PT3H1M","director":[{"@type":"Person","name":"Anthony Russo"},{"@type":"Person","name":"Joe Russo"}],"sameAs":"https://www.themoviedb.org/movie/299534"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Movies","item":"https://moviesstreamingguide.online/"},{"@type":"ListItem","position":2,"name":"Avengers: Endgame","item":"https://moviesstreamingguide.online/movies/avengers-endgame.html"}]}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where can I watch Avengers: Endgame?","acceptedAnswer":{"@type":"Answer","text":"As of December 19, 2026, you can watch Avengers: Endgame in the US on Disney+, Prime Video and Apple TV."}},{"@type":"Question","name":"Can I watch Avengers: Endgame with a subscription?","acceptedAnswer":{"@type":"Answer","text":"Yes. It's included with a Disney+ subscription, so there's nothing extra to pay if you already have it."}},{"@type":"Question","name":"Can I rent Avengers: Endgame instead?","acceptedAnswer":{"@type":"Answer","text":"Yes, Prime Video and Apple TV both rent and sell it digitally. Renting usually makes sense if you only plan to watch it once."}},{"@type":"Question","name":"How long is Avengers: Endgame?","acceptedAnswer":{"@type":"Answer","text":"Avengers: Endgame runs 181 min and is rated PG-13."}}]}</script>
 </head>
@@ -76,7 +76,7 @@
     <article class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-10 shadow-xl">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
         <div class="md:col-span-1">
-          <img id="poster" src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80" data-tmdb="299534" alt="Avengers: Endgame (2019) movie poster" width="500" height="750" class="w-full rounded-xl shadow-2xl border border-slate-800 object-cover aspect-[2/3]" />
+          <img src="https://image.tmdb.org/t/p/w500/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg" srcset="https://image.tmdb.org/t/p/w342/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg 342w, https://image.tmdb.org/t/p/w500/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg 500w, https://image.tmdb.org/t/p/w780/jtDv3lCnST0fZRvdYFwR5CVwK2x.jpg 780w" sizes="(min-width: 768px) 290px, 90vw" alt="Avengers: Endgame (2019) movie poster" width="500" height="750" fetchpriority="high" class="w-full rounded-xl shadow-2xl border border-slate-800 object-cover aspect-[2/3]" />
           <dl class="mt-6 text-sm">
                 <div class="flex justify-between gap-4 py-2 border-b border-slate-800 last:border-0"><dt class="text-slate-400">Released</dt><dd class="text-slate-200 text-right">2019</dd></div>
                 <div class="flex justify-between gap-4 py-2 border-b border-slate-800 last:border-0"><dt class="text-slate-400">Rated</dt><dd class="text-slate-200 text-right">PG-13</dd></div>
@@ -237,15 +237,5 @@
       </div>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      var img = document.getElementById("poster");
-      fetch("https://api.themoviedb.org/3/movie/" + img.dataset.tmdb + "?api_key=9c0f9a075f8e2a619ccbf639bb2ae895")
-        .then(function (r) { return r.json(); })
-        .then(function (d) { if (d.poster_path) img.src = "https://image.tmdb.org/t/p/w500" + d.poster_path; })
-        .catch(function () {});
-    })();
-  </script>
 </body>
 </html>
