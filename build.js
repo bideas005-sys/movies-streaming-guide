@@ -25,7 +25,7 @@ const lists = require("./lists.js");
 
 const SITE = SITE_DOMAIN;
 const SITE_NAME = "StreamScope";
-const LAST_CHECKED = "2026-12-19"; // when we last checked availability
+const LAST_CHECKED = "2026-12-23"; // when we last checked availability
 const LAST_UPDATED = "2026-12-23"; // when page content last changed (sitemap lastmod)
 const OG_IMAGE = `${SITE}/og-image.png`;
 const TMDB_IMG = "https://image.tmdb.org/t/p";
@@ -212,7 +212,7 @@ ${lists.map(l => `            <li><a href="/${l.slug}.html" class="hover:text-wh
         </div>
       </div>
       <div class="pt-8 text-center text-xs text-slate-500">
-        &copy; 2026 StreamScope, moviesstreamingguide.online. Movie data and posters from <a href="https://www.themoviedb.org/" rel="noopener" class="hover:text-slate-300 underline">TMDB</a>.
+        &copy; 2026 StreamScope, moviesstreamingguide.online. Movie data and posters from <a href="https://www.themoviedb.org/" rel="noopener" class="hover:text-slate-300 underline">TMDB</a>. Streaming availability from <a href="https://www.justwatch.com/" rel="noopener" class="hover:text-slate-300 underline">JustWatch</a>.
       </div>
     </div>
   </footer>
@@ -261,19 +261,28 @@ function movieFaq(m) {
   }
   if (subs.length) {
     qa.push([`Can I watch ${m.title} with a subscription?`,
-      `Yes. It's included with a ${subs.join(" or ")} subscription, so there's nothing extra to pay if you already have it.`]);
+      `Yes. It's included with ${/^[AEIOU]|^HBO/.test(subs[0]) ? "an" : "a"} ${subs.join(" or ")} subscription, so there's nothing extra to pay if you already have it.`]);
   } else if (!theaters) {
     qa.push([`Is ${m.title} on Netflix?`,
       `Not right now. In the US it isn't included with any big subscription service at the moment, but you can rent or buy it digitally${rent.length ? " on " + rent.join(" or ") : ""}.`]);
   }
   const free = m.streaming_options.filter(o => o.type === "Free").map(o => o.platform.replace(/ \(library card\)/, ""));
   if (free.length) {
-    qa.push([`Can I watch ${m.title} for free?`,
-      `Yes, legally. It's free on ${free.join(" or ")}${free.some(f => /Kanopy|Hoopla/.test(f)) ? " if your local library takes part. You just sign in with your library card" : ""}.`]);
+    const library = free.filter(f => /Kanopy|Hoopla/.test(f));
+    const withAds = free.filter(f => !library.includes(f));
+    qa.push([`Can I watch ${m.title} for free?`, [
+      "Yes, legally.",
+      withAds.length ? `It's free with ads on ${withAds.join(" and ")}.` : "",
+      library.length ? `It's ${withAds.length ? "also " : ""}free on ${library.join(" and ")} if your local library takes part. You just sign in with your library card.` : ""
+    ].filter(Boolean).join(" ")]);
   }
-  if (rent.length && subs.length) {
+  const rentable = m.streaming_options.filter(o => /rent/i.test(o.type)).map(o => o.platform);
+  if (rentable.length && subs.length) {
     qa.push([`Can I rent ${m.title} instead?`,
-      `Yes, ${rent.join(" and ")} ${rent.length > 1 ? "both rent and sell" : "rents and sells"} it digitally. Renting usually makes sense if you only plan to watch it once.`]);
+      `Yes, you can rent it on ${joinNames(rentable)}. Renting usually makes sense if you only plan to watch it once.`]);
+  } else if (rent.length && subs.length) {
+    qa.push([`Can I rent ${m.title} instead?`,
+      `Not right now, but you can buy it digitally on ${joinNames(rent)}.`]);
   }
   qa.push([`How long is ${m.title}?`,
     `${m.title} runs ${m.runtime} and is rated ${m.rating}.`]);
@@ -457,11 +466,13 @@ ${items.map(l => `        <li><a href="/${l.slug}.html" class="inline-block bg-s
 
 function whereToWatch(m) {
   if (m.streaming_options.some(o => /theater/i.test(o.platform))) return "In theaters only.";
-  const incl = m.streaming_options.filter(o => /subscription|free/i.test(o.type)).map(o => o.platform);
-  const paid = m.streaming_options.filter(o => /rent|buy/i.test(o.type)).map(o => o.platform);
+  const on = re => m.streaming_options.filter(o => re.test(o.type)).map(o => o.platform);
+  const incl = on(/subscription/i), free = on(/free/i), rent = on(/rent/i), buy = on(/^buy/i);
   return [
     incl.length ? `Included with ${joinNames(incl)}.` : "Not included with a subscription we track.",
-    paid.length ? `Rent or buy on ${joinNames(paid)}.` : ""
+    free.length ? `Free on ${joinNames(free)}.` : "",
+    rent.length ? `Rent or buy on ${joinNames(rent)}.` : "",
+    buy.length ? `Buy on ${joinNames(buy)}.` : ""
   ].filter(Boolean).join(" ");
 }
 

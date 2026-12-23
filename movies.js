@@ -6,6 +6,299 @@ const SITE_DOMAIN = "https://moviesstreamingguide.online";
 
 const moviesData = [
   {
+    slug: "dune-part-three",
+    title: "Dune: Part Three",
+    tmdb_id: 1170608,
+    poster: "/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg",
+    release_year: 2026,
+    rating: "PG-13",
+    runtime: "150 min",
+    director: "Denis Villeneuve",
+    genres: ["Sci-Fi", "Drama", "Action"],
+    synopsis: "Years after taking the throne, Paul Atreides is an emperor who has to live with what his rise set loose. Old allies come back, a conspiracy closes in around him, and Chani is at the center of it.",
+    streaming_options: [
+      { platform: "In theaters", type: "Now playing", url: "https://www.fandango.com" }
+    ],
+    editorial_review: "Out in theaters now, and it closes out Denis Villeneuve's trilogy. Watch the first two before you go, because this one picks up the story years later. We'll add the streaming service once a date is announced."
+  },
+  {
+    slug: "the-odyssey",
+    title: "The Odyssey",
+    tmdb_id: 1368337,
+    poster: "/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg",
+    release_year: 2026,
+    rating: "R",
+    runtime: "173 min",
+    director: "Christopher Nolan",
+    genres: ["Adventure", "Action", "Fantasy"],
+    synopsis: "After the Trojan War, Odysseus sets out for home in Ithaca. Gods, monsters and his own pride turn the trip into a years-long fight to get back to his family.",
+    streaming_options: [
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Christopher Nolan takes on Homer with Matt Damon in the lead. It runs close to three hours, so start early. For now you have to rent or buy it, since no subscription service has it yet."
+  },
+  {
+    slug: "project-hail-mary",
+    title: "Project Hail Mary",
+    tmdb_id: 687163,
+    poster: "/kWZ7RkvFqxjgmSzveIF4NwOG9qW.jpg",
+    release_year: 2026,
+    rating: "PG-13",
+    runtime: "157 min",
+    director: "Phil Lord, Christopher Miller",
+    genres: ["Sci-Fi", "Adventure", "Comedy"],
+    synopsis: "A science teacher wakes up alone on a spaceship with no memory of how he got there. Bit by bit he works out that he was sent to stop whatever is killing the sun.",
+    streaming_options: [
+      { platform: "Prime Video", type: "Subscription", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Based on the book by Andy Weir, who also wrote The Martian, and it has the same mix of problem solving and jokes. Try to go in without seeing the trailer. If you like it, watch The Martian next."
+  },
+  {
+    slug: "sinners",
+    title: "Sinners",
+    tmdb_id: 1233413,
+    poster: "/fWPgbnt2LSqkQ6cdQc0SZN9CpLm.jpg",
+    release_year: 2025,
+    rating: "R",
+    runtime: "138 min",
+    director: "Ryan Coogler",
+    genres: ["Horror", "Action", "Drama"],
+    synopsis: "In 1932, twin brothers come home to Mississippi to open a juke joint. On opening night, something evil turns up at the door and wants to be let in.",
+    streaming_options: [
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Takes its time setting up the characters, then turns into a full vampire siege. Michael B. Jordan plays both twins and you never mix them up. The music is as good as the scares. Stay for the credits."
+  },
+  {
+    slug: "one-battle-after-another",
+    title: "One Battle After Another",
+    tmdb_id: 1054867,
+    poster: "/lbBWwxBht4JFP5PsuJ5onpMqugW.jpg",
+    release_year: 2025,
+    rating: "R",
+    runtime: "162 min",
+    director: "Paul Thomas Anderson",
+    genres: ["Crime", "Thriller", "Comedy"],
+    synopsis: "Bob, a burned-out former revolutionary, lives off the grid with his teenage daughter. When an old enemy comes back and she goes missing, he has to pull himself together and find her.",
+    streaming_options: [
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Subscription", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Leonardo DiCaprio spends most of it panicking in a bathrobe, and it's a joy to watch. Under the jokes there's a real story about a father and daughter. Long, but it moves fast."
+  },
+  {
+    slug: "superman",
+    title: "Superman",
+    tmdb_id: 1061474,
+    poster: "/ombsmhYUqR4qqOLOxAyr5V8hbyv.jpg",
+    release_year: 2025,
+    rating: "PG-13",
+    runtime: "130 min",
+    director: "James Gunn",
+    genres: ["Sci-Fi", "Adventure", "Action"],
+    synopsis: "Clark Kent is already Superman when the public starts to turn on him. Lex Luthor sees his chance, and Clark has to decide what his two homes mean to him.",
+    streaming_options: [
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Subscription", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Bright, busy and a lot more hopeful than the last few Superman movies. It skips the origin story, so you can jump right in. Krypto the dog steals every scene he's in."
+  },
+  {
+    slug: "f1-the-movie",
+    title: "F1: The Movie",
+    tmdb_id: 911430,
+    poster: "/9PXZIUsSDh4alB80jheWX4fhZmy.jpg",
+    release_year: 2025,
+    rating: "PG-13",
+    runtime: "156 min",
+    director: "Joseph Kosinski",
+    genres: ["Action", "Drama"],
+    synopsis: "Sonny Hayes, a driver whose Formula 1 career ended decades ago, comes back to help a struggling team and its talented, stubborn rookie.",
+    streaming_options: [
+      { platform: "Apple TV", type: "Subscription", url: "https://tv.apple.com" },
+      { platform: "Prime Video", type: "Buy", url: "https://www.amazon.com/gp/video/storefront" }
+    ],
+    editorial_review: "You can see every plot turn coming and it doesn't matter, because the racing looks incredible. From the director of Top Gun: Maverick. You don't need to know anything about Formula 1. Turn the sound up."
+  },
+  {
+    slug: "zootopia-2",
+    title: "Zootopia 2",
+    tmdb_id: 1084242,
+    poster: "/oJ7g2CifqpStmoYQyaLQgEU32qO.jpg",
+    release_year: 2025,
+    rating: "PG",
+    runtime: "108 min",
+    director: "Jared Bush, Byron Howard",
+    genres: ["Animation", "Family", "Comedy", "Adventure"],
+    synopsis: "Judy Hopps and Nick Wilde are partners on the force now, and not very good at it yet. A mysterious snake arrives in the city and pulls them into a case that goes back to its founding.",
+    streaming_options: [
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Packed with background jokes, so it holds up to the repeat viewings kids will ask for. Judy and Nick are still a great team. Watch the first one before it if it's been a while."
+  },
+  {
+    slug: "wicked-for-good",
+    title: "Wicked: For Good",
+    tmdb_id: 967941,
+    poster: "/si9tolnefLSUKaqQEGz1bWArOaL.jpg",
+    release_year: 2025,
+    rating: "PG",
+    runtime: "137 min",
+    director: "Jon M. Chu",
+    genres: ["Fantasy", "Drama", "Music"],
+    synopsis: "Elphaba is now the Wicked Witch in everyone's eyes and Glinda is the face of Oz. With a mob on the way, the two old friends have to face each other one more time.",
+    streaming_options: [
+      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "The second half of the story, and a sadder one than the first. Cynthia Erivo and Ariana Grande carry it. Watch Wicked first, because this picks up where it stopped."
+  },
+  {
+    slug: "kpop-demon-hunters",
+    title: "KPop Demon Hunters",
+    tmdb_id: 803796,
+    poster: "/zT7Lhw3BhJbMkRqm9Zlx2YGMsY0.jpg",
+    release_year: 2025,
+    rating: "PG",
+    runtime: "96 min",
+    director: "Chris Appelhans, Maggie Kang",
+    genres: ["Animation", "Family", "Fantasy", "Music"],
+    synopsis: "Rumi, Mira and Zoey fill stadiums as a K-pop group and hunt demons on the side. Then a rival boy band shows up, and its members are demons.",
+    streaming_options: [
+      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" }
+    ],
+    editorial_review: "The songs are the reason to watch, and yes, \"Golden\" will get stuck in your head. The animation is full of energy and it's short enough for a school night. You don't have to be a K-pop fan."
+  },
+  {
+    slug: "wake-up-dead-man",
+    title: "Wake Up Dead Man: A Knives Out Mystery",
+    tmdb_id: 812583,
+    poster: "/qCOGGi8JBVEZMc3DVby8rUivyXz.jpg",
+    release_year: 2025,
+    rating: "PG-13",
+    runtime: "145 min",
+    director: "Rian Johnson",
+    genres: ["Mystery", "Comedy", "Crime"],
+    synopsis: "A young priest is sent to a small church run by a fiery monsignor. After a murder that looks impossible, detective Benoit Blanc comes to town to work out how it was done.",
+    streaming_options: [
+      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" }
+    ],
+    editorial_review: "The darkest of the three Knives Out movies and maybe the best mystery of them. Josh O'Connor is great as the priest. Each film stands alone, so you can start here."
+  },
+  {
+    slug: "glass-onion",
+    title: "Glass Onion: A Knives Out Mystery",
+    tmdb_id: 661374,
+    poster: "/vDGr1YdrlfbU9wxTOdpf3zChmv9.jpg",
+    release_year: 2022,
+    rating: "PG-13",
+    runtime: "140 min",
+    director: "Rian Johnson",
+    genres: ["Comedy", "Crime", "Mystery"],
+    synopsis: "A tech billionaire invites his old friends to a murder mystery party on his private Greek island. Detective Benoit Blanc turns up too, and then someone really dies.",
+    streaming_options: [
+      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" }
+    ],
+    editorial_review: "Bigger and sillier than Knives Out, with a sunny vacation look. Janelle Monáe is the best thing in it. It rewards a second watch once you know what's really going on. No need to have seen the first one."
+  },
+  {
+    slug: "frankenstein",
+    title: "Frankenstein",
+    tmdb_id: 1062722,
+    poster: "/g4JtvGlQO7DByTI6frUobqvSL3R.jpg",
+    release_year: 2025,
+    rating: "R",
+    runtime: "150 min",
+    director: "Guillermo del Toro",
+    genres: ["Horror", "Drama", "Fantasy"],
+    synopsis: "Victor Frankenstein, a brilliant and arrogant scientist, brings a creature to life and then rejects it. Both of them pay for what he did.",
+    streaming_options: [
+      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" }
+    ],
+    editorial_review: "More of a sad gothic drama than a scary movie. Guillermo del Toro clearly loves the creature, and Jacob Elordi makes you feel for him. The sets and costumes are gorgeous."
+  },
+  {
+    slug: "jurassic-world-rebirth",
+    title: "Jurassic World Rebirth",
+    tmdb_id: 1234821,
+    poster: "/1RICxzeoNCAO5NpcRMIgg1XT6fm.jpg",
+    release_year: 2025,
+    rating: "PG-13",
+    runtime: "134 min",
+    director: "Gareth Edwards",
+    genres: ["Sci-Fi", "Adventure", "Action"],
+    synopsis: "A covert team heads to an off-limits island to collect DNA from the three biggest dinosaurs alive. A shipwrecked family gets caught up in the mission.",
+    streaming_options: [
+      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "A simple monster adventure with a new cast, so you don't need to remember the last few movies. The T. rex river scene is the highlight. If you only have time for one, the 1993 original is still the best."
+  },
+  {
+    slug: "predator-badlands",
+    title: "Predator: Badlands",
+    tmdb_id: 1242898,
+    poster: "/pHpq9yNUIo6aDoCXEBzjSolywgz.jpg",
+    release_year: 2025,
+    rating: "PG-13",
+    runtime: "107 min",
+    director: "Dan Trachtenberg",
+    genres: ["Sci-Fi", "Action", "Adventure"],
+    synopsis: "Dek, a young Predator thrown out by his clan, lands on a deadly planet to hunt something nobody has ever killed. His only help is a damaged android with a lot to say.",
+    streaming_options: [
+      { platform: "Hulu", type: "Subscription", url: "https://www.hulu.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "This time the Predator is the hero, and it works better than you'd think. Elle Fanning is very funny as the android. Rated PG-13, so it's less gory than the older films."
+  },
+  {
+    slug: "how-to-train-your-dragon-2025",
+    title: "How to Train Your Dragon",
+    tmdb_id: 1087192,
+    poster: "/53dsJ3oEnBhTBVMigWJ9tkA5bzJ.jpg",
+    release_year: 2025,
+    rating: "PG",
+    runtime: "125 min",
+    director: "Dean DeBlois",
+    genres: ["Family", "Fantasy", "Adventure", "Action"],
+    synopsis: "On the island of Berk, Vikings and dragons have always been enemies. Then a boy named Hiccup shoots down a rare dragon, can't bring himself to kill it, and makes a friend.",
+    streaming_options: [
+      { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "This is the live-action remake, and it stays very close to the 2010 cartoon. If you love that one, there aren't many surprises, but the flying scenes look wonderful and Toothless is as sweet as ever."
+  },
+  {
+    slug: "a-minecraft-movie",
+    title: "A Minecraft Movie",
+    tmdb_id: 950387,
+    poster: "/yFHHfHcUgGAxziP1C3lLt0q2T4s.jpg",
+    release_year: 2025,
+    rating: "PG",
+    runtime: "101 min",
+    director: "Jared Hess",
+    genres: ["Family", "Fantasy", "Comedy", "Adventure"],
+    synopsis: "Four misfits get pulled through a portal into a world made of cubes, where anything you can imagine can be built. To get home they need help from an expert crafter named Steve.",
+    streaming_options: [
+      { platform: "HBO Max", type: "Subscription", url: "https://www.hbomax.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Loud and very silly, and kids who play the game will love it. Jack Black shouts most of his lines. If you've never touched Minecraft, you may wonder what everyone is cheering at."
+  },
+  {
     slug: "oppenheimer",
     title: "Oppenheimer",
     tmdb_id: 872585,
@@ -144,6 +437,7 @@ const moviesData = [
     synopsis: "With a huge bounty on his head, John Wick goes from Osaka to Berlin to Paris looking for a way to finally get free of the High Table.",
     streaming_options: [
       { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
+      { platform: "Tubi", type: "Free", url: "https://tubitv.com" },
       { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
@@ -198,7 +492,7 @@ const moviesData = [
     synopsis: "Miles Morales follows Gwen Stacy into the multiverse and meets a whole society of Spider-People. They have rules about what has to happen to him, and Miles does not agree.",
     streaming_options: [
       { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
-      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Prime Video", type: "Subscription", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "Every world has its own art style and somehow it all works. Heads up: it ends on a cliffhanger, so do not expect a finished story."
@@ -570,6 +864,7 @@ const moviesData = [
     genres: ["Drama", "Crime"],
     synopsis: "Banker Andy Dufresne gets two life sentences for a murder he says he didn't commit. Inside Shawshank prison he becomes friends with Red, the man who can get you anything.",
     streaming_options: [
+      { platform: "Tubi", type: "Free", url: "https://tubitv.com" },
       { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
@@ -606,6 +901,7 @@ const moviesData = [
     genres: ["Action", "Sci-Fi"],
     synopsis: "Office worker and part-time hacker Neo is contacted by Morpheus, who tells him the world he lives in isn't real. Taking the red pill shows him what is.",
     streaming_options: [
+      { platform: "Pluto TV", type: "Free", url: "https://pluto.tv" },
       { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
@@ -625,6 +921,7 @@ const moviesData = [
     streaming_options: [
       { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
       { platform: "Kanopy (library card)", type: "Free", url: "https://www.kanopy.com" },
+      { platform: "Tubi", type: "Free", url: "https://tubitv.com" },
       { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
@@ -861,6 +1158,140 @@ const moviesData = [
       { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
     ],
     editorial_review: "The dialogue is the star, people still quote it. Violent and very funny. Not one to put on with the family."
+  },
+  {
+    slug: "gladiator",
+    title: "Gladiator",
+    tmdb_id: 98,
+    poster: "/aDb548BOkFfI4nFm0kx8A3Ezh7H.jpg",
+    release_year: 2000,
+    rating: "R",
+    runtime: "155 min",
+    director: "Ridley Scott",
+    genres: ["Action", "Drama", "Adventure"],
+    synopsis: "Maximus, a Roman general, is betrayed by the emperor's son and loses his family and his freedom. He fights his way up through the arena for a chance at revenge.",
+    streaming_options: [
+      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
+      { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
+      { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
+      { platform: "Kanopy (library card)", type: "Free", url: "https://www.kanopy.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Still the one to beat for this kind of movie. Russell Crowe won the Oscar for it and Joaquin Phoenix is a great, slimy villain. Watch it before Gladiator II, which leans on it a lot."
+  },
+  {
+    slug: "shrek",
+    title: "Shrek",
+    tmdb_id: 808,
+    poster: "/zscUsmzDJFZjUY8f8BQqMSWlmNQ.jpg",
+    release_year: 2001,
+    rating: "PG",
+    runtime: "90 min",
+    director: "Andrew Adamson, Vicky Jenson",
+    genres: ["Animation", "Family", "Comedy", "Fantasy"],
+    synopsis: "An ogre who wants to be left alone finds his swamp full of fairy tale characters. To get it back, he agrees to rescue a princess, with a donkey who won't stop talking.",
+    streaming_options: [
+      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
+      { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "The animation shows its age but the jokes don't. Kids get the slapstick, adults get everything else. Only 90 minutes, so it's an easy pick for movie night."
+  },
+  {
+    slug: "the-martian",
+    title: "The Martian",
+    tmdb_id: 286217,
+    poster: "/5BHuvQ6p9kfc091Z8RiFNhCwL4b.jpg",
+    release_year: 2015,
+    rating: "PG-13",
+    runtime: "141 min",
+    director: "Ridley Scott",
+    genres: ["Sci-Fi", "Adventure", "Drama"],
+    synopsis: "Astronaut Mark Watney is left behind on Mars when his crew thinks he's dead. With little food and no way to call home, he has to figure out how to stay alive.",
+    streaming_options: [
+      { platform: "Hulu", type: "Subscription", url: "https://www.hulu.com" },
+      { platform: "Tubi", type: "Free", url: "https://tubitv.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "A survival story that's surprisingly cheerful. Matt Damon is alone for most of it and never dull. Good for people who say they don't like sci-fi."
+  },
+  {
+    slug: "the-devil-wears-prada",
+    title: "The Devil Wears Prada",
+    tmdb_id: 350,
+    poster: "/8912AsVuS7Sj915apArUFbv6F9L.jpg",
+    release_year: 2006,
+    rating: "PG-13",
+    runtime: "109 min",
+    director: "David Frankel",
+    genres: ["Comedy", "Drama"],
+    synopsis: "Fresh out of college, Andy takes a job as assistant to Miranda Priestly, the most feared editor in fashion. It's supposed to be a stepping stone, and then it takes over her life.",
+    streaming_options: [
+      { platform: "Netflix", type: "Subscription", url: "https://www.netflix.com" },
+      { platform: "Hulu", type: "Subscription", url: "https://www.hulu.com" },
+      { platform: "Disney+", type: "Subscription", url: "https://www.disneyplus.com" },
+      { platform: "Tubi", type: "Free", url: "https://tubitv.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Meryl Streep barely raises her voice and she's terrifying. Emily Blunt gets the best one-liners. Endlessly rewatchable, and a good refresher before the 2026 sequel."
+  },
+  {
+    slug: "the-grand-budapest-hotel",
+    title: "The Grand Budapest Hotel",
+    tmdb_id: 120467,
+    poster: "/eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
+    release_year: 2014,
+    rating: "R",
+    runtime: "100 min",
+    director: "Wes Anderson",
+    genres: ["Comedy", "Drama"],
+    synopsis: "Between the wars, a famous hotel concierge is accused of murdering a rich guest. He goes on the run with his young lobby boy and a very valuable painting.",
+    streaming_options: [
+      { platform: "Hulu", type: "Subscription", url: "https://www.hulu.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "If you've never seen a Wes Anderson movie, start with this one. Every shot looks like a postcard, and Ralph Fiennes is hilarious. It's quick too, at about 100 minutes."
+  },
+  {
+    slug: "schindlers-list",
+    title: "Schindler's List",
+    tmdb_id: 424,
+    poster: "/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",
+    release_year: 1993,
+    rating: "R",
+    runtime: "195 min",
+    director: "Steven Spielberg",
+    genres: ["Drama", "History"],
+    synopsis: "Oskar Schindler, a German businessman, starts out making money from the war. As he sees what is happening to his Jewish workers, he spends everything he has to save them.",
+    streaming_options: [
+      { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "One of the most important movies ever made, and a very hard one to watch. Over three hours, mostly in black and white. Give it your full attention and don't plan anything after."
+  },
+  {
+    slug: "e-t-the-extra-terrestrial",
+    title: "E.T. the Extra-Terrestrial",
+    tmdb_id: 601,
+    poster: "/an0nD6uq6byfxXCfk6lQBzdL2J1.jpg",
+    release_year: 1982,
+    rating: "PG",
+    runtime: "115 min",
+    director: "Steven Spielberg",
+    genres: ["Sci-Fi", "Family", "Adventure"],
+    synopsis: "Ten-year-old Elliott finds an alien who was left behind on Earth and hides him in his bedroom. While the government searches, the kids try to help him get home.",
+    streaming_options: [
+      { platform: "Peacock", type: "Subscription", url: "https://www.peacocktv.com" },
+      { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
+      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+    ],
+    editorial_review: "Sweet without being sappy, and the bike scene still gives you chills. A few parts are intense for very young kids. Have tissues ready for the end."
   }
 ];
 

@@ -7,6 +7,33 @@
 
 module.exports = [
   {
+    slug: "movies-on-netflix",
+    label: "Movies on Netflix",
+    service: "Netflix",
+    intro: [
+      "Netflix is a mix of its own movies and ones it borrows from other studios. The originals, like KPop Demon Hunters, Frankenstein and the Knives Out sequels, aren't likely to go anywhere. The rest can leave when a deal runs out.",
+      "So if you're deciding what to watch first, start with the borrowed ones, like Gladiator or Top Gun: Maverick. The originals will wait for you."
+    ]
+  },
+  {
+    slug: "movies-on-hulu",
+    label: "Movies on Hulu",
+    service: "Hulu",
+    intro: [
+      "This is a short list, but there's a good range: a Predator movie, a musical, a vampire story and a Wes Anderson comedy.",
+      "The Martian is the safest pick if you can't agree on something. Nosferatu is the one to save for a dark, quiet night."
+    ]
+  },
+  {
+    slug: "movies-on-peacock",
+    label: "Movies on Peacock",
+    service: "Peacock",
+    intro: [
+      "Peacock belongs to Universal, so it's strong on Spielberg classics like Jurassic Park, E.T. and Schindler's List, along with newer Universal films like Oppenheimer.",
+      "With kids around, go for Shrek or How to Train Your Dragon. For a grown-up night in, Oppenheimer is worth the three hours."
+    ]
+  },
+  {
     slug: "movies-on-disney-plus",
     label: "Movies on Disney+",
     service: "Disney+",
