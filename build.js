@@ -240,6 +240,20 @@ function breadcrumb(items) {
   };
 }
 
+// Guides to link from a movie's page.
+const MOVIE_GUIDES = [
+  {
+    path: "/dune-movies-in-order.html",
+    label: "Dune movies in order",
+    movies: ["dune", "dune-part-two", "dune-part-three"]
+  },
+  {
+    path: "/what-to-watch-before-avengers-doomsday.html",
+    label: "What to watch before Avengers: Doomsday",
+    movies: ["avengers-doomsday", "avengers-endgame", "avengers-infinity-war", "the-avengers", "black-panther", "deadpool-and-wolverine", "spider-man-no-way-home", "spider-man-brand-new-day"]
+  }
+];
+
 // ---------- movie pages ----------
 
 function platformList(m) {
@@ -413,7 +427,8 @@ ${header("home")}
 
           <section aria-labelledby="take-h" class="bg-slate-950 border border-slate-800 rounded-xl p-5">
             <h2 id="take-h" class="text-lg font-bold text-amber-400 mb-2">Our take</h2>
-            <p class="text-slate-300 leading-relaxed">${esc(m.editorial_review)}</p>
+            <p class="text-slate-300 leading-relaxed">${esc(m.editorial_review)}</p>${MOVIE_GUIDES.filter(g => g.movies.includes(m.slug)).map(g => `
+            <p class="text-sm text-slate-400 mt-3">Our guide: <a href="${g.path}" class="text-amber-400 underline hover:text-amber-300">${esc(g.label)}</a></p>`).join("")}
           </section>
 
           <section aria-labelledby="faq-h">
@@ -633,6 +648,8 @@ function buildIndexGrid() {
 const STATIC_PAGES = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/blog.html", changefreq: "weekly", priority: "0.8" },
+  { path: "/dune-movies-in-order.html", changefreq: "weekly", priority: "0.7" },
+  { path: "/what-to-watch-before-avengers-doomsday.html", changefreq: "weekly", priority: "0.7" },
   { path: "/how-to-find-where-to-watch-movies.html", changefreq: "monthly", priority: "0.7" },
   { path: "/subscription-vs-renting-movies-guide.html", changefreq: "monthly", priority: "0.7" },
   { path: "/best-free-ad-supported-streaming-services.html", changefreq: "monthly", priority: "0.7" },
