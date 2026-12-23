@@ -365,7 +365,7 @@ const moviesData = [
     streaming_options: [
       { platform: "Paramount+", type: "Subscription", url: "https://www.paramountplus.com" },
       { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
-      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+      { platform: "Apple TV", type: "Subscription", url: "https://tv.apple.com" }
     ],
     editorial_review: "The science gets heavy in places, but the father and daughter story is what people remember. The water planet scene and that organ score from Hans Zimmer stay with you."
   },
@@ -923,7 +923,7 @@ const moviesData = [
       { platform: "Kanopy (library card)", type: "Free", url: "https://www.kanopy.com" },
       { platform: "Tubi", type: "Free", url: "https://tubitv.com" },
       { platform: "Prime Video", type: "Rent / Buy", url: "https://www.amazon.com/gp/video/storefront" },
-      { platform: "Apple TV", type: "Rent / Buy", url: "https://tv.apple.com" }
+      { platform: "Apple TV", type: "Subscription", url: "https://tv.apple.com" }
     ],
     editorial_review: "You know how it ends and it still works. The second half, when the ship goes down, is some of the best disaster filmmaking ever. Long, so maybe split it over two nights."
   },
