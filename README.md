@@ -10,9 +10,19 @@ Static site at https://moviesstreamingguide.online that shows where movies are s
 That rebuilds:
 - `movies/<slug>.html`, one page per movie with Movie, FAQ and breadcrumb schema
 - the movie grid and genre list on `index.html`
+- the service and genre pages set up in `lists.js`, and `404.html`
+- the footer and icon/stylesheet links on the hand-written pages
 - `sitemap.xml`
 
-Update `LAST_CHECKED` at the top of `build.js` when you re-check availability.
+Update `LAST_CHECKED` at the top of `build.js` when you re-check availability, and `LAST_UPDATED` whenever page content changes.
 
 The other pages (blog posts, about, contact, privacy, terms) are plain HTML you can edit directly.
 Old `movie.html?slug=...` links redirect to the new movie pages.
+
+## Styles
+
+`styles.css` is a compiled Tailwind file. If you use a class that isn't in it yet, rebuild it after `node build.js`:
+
+```bash
+npx tailwindcss@3.4.19 -c tailwind.config.js -i styles.src.css -o styles.css --minify
+```
