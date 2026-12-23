@@ -20,6 +20,10 @@ Update `LAST_CHECKED` at the top of `build.js` when you re-check availability, a
 The other pages (blog posts, about, contact, privacy, terms) are plain HTML you can edit directly.
 Old `movie.html?slug=...` links redirect to the new movie pages.
 
+## Checking availability
+
+`TMDB_API_KEY=your_key node check-availability.js` lists every movie whose services have changed. Do this about once a month.
+
 ## Styles
 
 `styles.css` is a compiled Tailwind file. If you use a class that isn't in it yet, rebuild it after `node build.js`:
